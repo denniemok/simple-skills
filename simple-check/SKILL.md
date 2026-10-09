@@ -3,7 +3,7 @@ name: simple-check
 description: Pre-ship review of the change just made, ending with a ship verdict. Use after finishing a feature or fix, or when the user asks to check, verify, or sanity-check changes. Reports only.
 metadata:
   author: denniemok
-  version: "1.0.0"
+  version: "1.1.0"
 license: MIT
 ---
 
@@ -32,3 +32,4 @@ Evaluate the change that was just made, not the whole codebase. Scope is the cur
 
 - Issues found, each with `file:line` and what to fix
 - Verdict: ready to ship, or not, and the blockers
+- Commit nudge: if the uncommitted changes span several files or more than one feature, add one line, such as `已累積 8 個檔案未 commit，要不要用 simple-commit 分批提交？`, in the user's language. A reminder only, never commit

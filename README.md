@@ -20,7 +20,7 @@ Each skill is short, concise, and does one job. No long checklists, no over-engi
 | `simple-refactor` | Minimal refactor, remove redundancy (DRY) | No |
 | `simple-full-refactor` | Whole-repo refactor, plus leftover and unused file cleanup | Yes |
 | `simple-restructure` | Group files into domain folders, no logic changes | Yes |
-| `simple-commit` | Conventional commit with a secrets and junk-file check | No |
+| `simple-commit` | Conventional commits, split into atomic commits when needed, with a secrets and junk-file check | No |
 | `simple-text-cleanup` | Clean up text formatting and punctuation | No |
 | `simple-orchestrator` | Multi-agent workflow: plan, dispatch workers, review | Yes |
 | `simple-cloudflare` | Guided Cloudflare setup: DNS, SSL, caching, headers, email anti-spoofing | No |
@@ -28,7 +28,7 @@ Each skill is short, concise, and does one job. No long checklists, no over-engi
 | `simple-launch` | Pre-launch checklist: secrets sweep, metadata, SEO, performance | Yes |
 | `simple-release` | Version bump, changelog, and git tag | Yes |
 | `simple-readme` | Write or update a developer-focused README | No |
-| `simple-chinese` | Concise, natural written Chinese for docs and UI copy | No |
+| `simple-chinese` | Natural, concise written Chinese with Hong Kong wording for docs and UI copy | No |
 | `simple-cantonese` | Natural Hong Kong spoken Cantonese copy | No |
 
 ### Why some skills are manual only

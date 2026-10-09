@@ -1,9 +1,9 @@
 ---
 name: simple-commit
-description: Create git commits with a conventional prefix, summary line, and bullet body. Use when the user asks to commit or wants a commit message in this format. Never commits unless asked.
+description: Create git commits with a conventional prefix, summary line, and bullet body, splitting a large pile of changes into atomic commits by intent and domain when needed. Use when the user asks to commit or wants a commit message in this format. Never commits unless asked.
 metadata:
   author: denniemok
-  version: "1.0.0"
+  version: "1.1.0"
 license: MIT
 ---
 
@@ -51,25 +51,61 @@ feat(profile): add user avatar upload
 | chore | Maintenance, cleanup |
 | revert | Revert a previous commit |
 
-Pick the one that matches the main intent. If the changes are unrelated, split them into separate commits.
+Pick the one that matches the main intent.
+
+## Splitting into atomic commits
+
+One commit, one reason to change. Split only when the changes really have more than one reason. Never split just because you can.
+
+Group in two passes:
+1. By intent: feat, fix, refactor, docs, and so on do not share a commit.
+2. By domain: within one intent, split unrelated modules or features, such as `auth` and `profile`, or two different skill folders.
+
+Keep together:
+- Code with its tests, types, migrations, and config it needs
+- Docs that describe that exact change, such as a README line for a new feature
+- Anything that would break the build if committed alone
+
+Do not split:
+- All changes share one intent and one domain: make one commit
+- Tiny incidental edits, such as a typo fixed in passing: fold them into the most related commit
+- A group so small it has no meaning on its own
+
+Split by whole file. Each file goes into the commit of its main change. If a file also holds a minor unrelated edit, note it in the plan instead of splitting the file. Never use `git add -p` or other interactive commands.
+
+Order commits so each one stands on its own: build and dependencies, then refactor, then feat or fix, then tests, then docs.
 
 ## Workflow
 
 1. Inspect: `git status`, `git diff`, `git diff --staged`, `git log -5 --oneline` (match the repo's tone).
-2. Stage only files that belong in this commit. If something is already staged, commit just that.
-3. Safety check on what will be committed (file names and the staged diff). Look for:
+2. If something is already staged, commit just that as one commit and skip the splitting.
+3. Group the changes using the rules above.
+   - One commit: go ahead.
+   - More than one: show the plan first and wait for the user's OK. List each commit's message and files, plus files left out and why:
+
+     ```
+     1. feat(auth): add password reset
+        - src/auth/reset.ts, src/auth/reset.test.ts
+     2. docs(readme): document password reset
+        - README.md
+     Not committed: debug.log (log file)
+     ```
+
+     If the user changes the plan, follow their version.
+4. For each commit in order, stage only its files with `git add <paths>`, then run the safety check on the staged files and diff. Look for:
    - Secrets: `.env` files, keys, tokens, credentials, private keys (`*.pem`), and strings like `sk-`, `AKIA`, `ghp_`, `password=`, or connection strings with a password
    - Unwanted files: logs, `node_modules`, build output (`dist`, `.next`), OS or editor files, database dumps, large binaries, temp files
 
    If anything matches, stop before committing. Tell the user which file or line and why, with any secret value masked, and ask how to proceed. Unstage it only if the user agrees. If a secret was found, remind them to rotate it, since removing it from the commit is not enough once it has been shared.
-4. Commit with one `-m` per paragraph, which works in any shell:
+5. Commit with one `-m` per paragraph, which works in any shell:
 
    ```bash
    git commit -m "feat: short summary" -m "- change one
    - change two"
    ```
 
-5. Run `git status` to confirm.
+   Repeat steps 4 and 5 for the next commit. If a commit fails, stop and report, do not continue with the rest.
+6. Run `git status` and `git log --oneline -<n>` to confirm, where `n` is the number of commits made.
 
 ## Rules
 
