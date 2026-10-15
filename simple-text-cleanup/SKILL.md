@@ -1,6 +1,6 @@
 ---
 name: simple-text-cleanup
-description: Clean up text punctuation and readability, such as semicolons, long dashes, ranges, brackets, overloaded sentences, and ellipsis. Use when the user asks to clean up or tidy text, or as the final pass of simple-chinese and simple-cantonese.
+description: Clean up text punctuation and readability, such as semicolons, long dashes, ranges, brackets, overloaded sentences, and ellipsis. Use when the user asks to clean up or tidy text, or as the final pass of simple-chinese, simple-cantonese and simple-pdf.
 metadata:
   author: denniemok
   version: "1.0.0"
