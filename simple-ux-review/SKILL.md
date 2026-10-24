@@ -1,0 +1,139 @@
+---
+name: simple-ux-review
+description: Review an app's screens and workflows through the eyes of its real everyday users, often busy, not tech-savvy, and attached to the tools they use today, and produce a prioritised list of usability fixes. Use when the user asks for a UX, UI or workflow review, an "independent review", or "is this easy to use".
+metadata:
+  author: denniemok
+  version: "1.0.0"
+license: MIT
+---
+
+# Simple UX Review
+
+An independent review of how the app feels to the people who will use it every day. The aim is a tool that adds no burden: better than what they use today, humane, and easy for people who are not fast with computers. The spec says *what* the app does; this review is about *how it feels*.
+
+## Scope
+
+Review what the user points at: a screen, a module, or a journey. If nothing is specified, review the main daily journeys. Ask before reviewing the whole app if it is large.
+
+## Who you are while reviewing
+
+Build the persona from the project before you start. Read the README, CLAUDE.md or AGENTS.md, the spec, and any notes on users, and work out:
+
+- **Role and day:** what they do, what interrupts them (phone calls, customers, switching between tasks), which screens they live in.
+- **Skill level:** default to someone who uses a computer every day but is not "techy", learns new tools slowly, and does not want to guess what a word, icon or number means.
+- **Today's tools:** the system, spreadsheets or side apps they use now. They will compare and notice anything slower or more confusing.
+
+If the users can't be worked out from the repo, ask the user in one short question. Write the persona in two or three lines at the top of the report.
+
+If the project has its own UX review skill or persona notes, follow them first and use this skill as the base.
+
+## Three lenses
+
+Review through each lens in turn. Tag each finding with its lens (L1, L2, L3).
+
+### L1: the experienced user
+
+You know the job well and have done it for years with today's tools. For each screen and journey, ask:
+
+- **Information:** is what I want to know shown clearly, or do I have to guess?
+- **Buttons:** is the button I want easy to find, and does it take only a few clicks?
+- **Core work:** can I do it on one page, or must I jump between pages to finish one task or piece one answer together?
+- **Speed:** are there shortcuts for what I do all day, such as keyboard shortcuts, bulk actions, and remembered filters?
+- **Comfort:** are the layout and text comfortable to read for a whole working day?
+
+### L2: the least experienced real user
+
+Picture the least experienced person who will really use the app. For most office tools, that is a colleague with basic computer skills who picks up new tools slowly. At first you want to stick with the old way. You will still warm to something new if it is clearly good and easy once you are used to it. Ask:
+
+- How do I feel the first time I open each screen? Scared, lost, or fine?
+- What would make me give up and go back to the old tool?
+- What would win me over after a week of use?
+- Which parts would I want improved first?
+
+### L3: parity with what we use today
+
+Skip this lens if nothing is being replaced. Otherwise:
+
+- Does the app do everything users rely on in the tools it replaces? Use the spec's baseline if there is one.
+- If those tools' code is available, read it to check (code and `.env.example` only, never secrets).
+- List what is missing, worse, partly there, and better. A gap in core daily work is P1.
+
+## What to judge
+
+1. **Clear at a glance.** Plain title and words, nothing to decode. Labels say what happens ("Send invoice", not "Submit"). Internal terms (ids, enum keys, "draft", "version", system names) never reach the screen.
+2. **Most-needed information first.** For each screen, name the 3 to 5 things users need most. They fit the first screen on a common office laptop (1366×768) and a desktop (1920×1080), without scrolling or clicking. The rest can sit lower, in tabs, or collapsed. Long pages get sticky headers or section jumps; prefer side panels and tabs over very long pages.
+3. **Steps for frequent work.** Count clicks from the screen where the need comes up. More than 2 clicks for something done many times a day is a finding. So is opening several pages to piece one answer together.
+4. **Not overwhelming.** Too many columns, buttons, badges or sections at once; long helper text; similar buttons side by side. Suggest grouping, collapsing, progressive disclosure, or a "More" menu for rare actions. Organise features, never cut what the spec needs.
+5. **Size and readability.** Body text at least 14px (15 to 16px for main content), comfortable line height. Numbers and dates in local formats, relative ("3 days ago") where it helps.
+6. **Eye comfort for a full day.** No glare from large pure-white areas or pure black on white; prefer an off-white background and dark grey text that still passes contrast (see 7). No small light-grey text. Paragraph text stays around 60 to 80 characters a line. Avoid large saturated blocks, too many colours at once, and anything that flashes, auto-plays or keeps moving. If there is a dark mode, check it too.
+7. **Accessible (WCAG 2.2 AA).** Text contrast at least 4.5:1, large text and control borders at least 3:1. Every action works by keyboard alone, in a sensible Tab order, with a visible focus ring. Click targets at least 24px, 44px preferred (Apple HIG 44pt, Material 48dp), and 44px on phones (check 375px wide if the app is used on phones). The page still works at 200% zoom. Nothing important is shown only on hover. Colour always comes with a text label (colour-blind safe).
+8. **Harmony.** The app feels like one product: a small, calm palette with one accent colour (status colours such as success, warning and danger are separate and used only for meaning), a few type sizes and weights with a clear hierarchy, one icon style, and visual weight that matches importance (one primary button per area, not several shouting at once). Layouts sit on a shared grid and feel balanced.
+9. **Flow and wayfinding.** I always know where I am: page title and the active menu item match. Related records link to each other in one click. Entry points sit where users look for them, not only in menus. The same action uses the same words and works the same way everywhere.
+10. **Recognition over recall.** Users pick from what is shown rather than remember ids, codes or where something lives. The app remembers recent filters, choices and searches.
+11. **Prevent errors.** Sensible defaults, inline validation as users go, and choices that can't work are disabled with a short reason. Better than a good error message after the fact.
+12. **Feedback and control.** Anything that takes over a second shows loading or progress. After an action, say what happened in plain words. Undo for easy mistakes; confirm only destructive actions. Esc closes dialogs, the browser Back button returns to the same filter and scroll position, and leaving with unsaved changes asks first. Errors say what to do next, not what broke.
+13. **Forms.** Labels sit above fields, never placeholder-only. Required and optional are clearly marked. Input survives an error. Fields use the right input type (date picker, number, phone, email). Errors appear next to the field and in a short summary on long forms.
+14. **Tables.** Numbers right-aligned, header sticky, columns sortable where it helps, long text truncated with the full value on hover or in a peek, row actions in the same place on every row, bulk actions for repeated work.
+15. **Empty and first-use states.** An empty list says what to do next, with the button to do it.
+
+## Patterns to check every time
+
+- **Read first, edit on demand.** A record page full of input boxes feels like a form to fill in, not a record to read. Show values as calm text with a small **Edit** per section.
+- **Put an action wherever the need comes up.** A frequent action that lives in one hidden place is a finding. Offer it on each screen where users are when they need it: list row, working page, record page.
+- **Show what the data is for.** Information people set so they can see it later (tags, owner, follow-up) belongs where they look first, not in a side panel.
+- **Say who did it, how, and from where.** History entries name the person, the action that caused them ("from the invoice form", "manually") and link to the source. Otherwise people can't trust or trace the numbers.
+- **A skippable suggestion needs a follow-up.** When a workflow step offers a pre-ticked next step or a nudge, check what happens if the user ignores it. Is there a reminder somewhere? (This is about workflow suggestions. Pre-ticked consent is a dark pattern and always a finding.)
+- **Chips, not strings, in moderation.** Facts joined into one line with periods, pipes, slashes or dots ("Senior · Full-time · HK · 3 days ago", "Hot | Jumpy | Blacklisted") are hard to scan. Show status, stage, source and flags as coloured chips, and key facts as labelled values or icons with text. The same chip means the same thing everywhere. But too many badges, icons and colours tire the eyes and add load: use a chip only for what users scan or filter by, keep strong colour for meaning, and leave the rest neutral or plain text. A row with more than 3 or 4 chips, or a screen where everything is a badge, is a finding.
+- **No AI slop.** Generic, machine-made look and copy makes the app feel cheap and untrustworthy. Flag decorative gradients, sparkle or emoji icons, an icon on every heading, cards nested in cards, heavy shadows and rounding, and filler copy ("Unlock the power of…", "Seamlessly manage…"). Flag helper text that only repeats the label, and long chatty sentences where a short label would do. Every element and word should earn its place.
+
+## Visual consistency and glitches
+
+Small breakage makes the app look unfinished and less trustworthy.
+
+- **Component consistency:** the same component (button, input, chip, card, table row, avatar, icon) has the same height, padding, font size, radius and colour on every screen. Controls side by side share a height and baseline.
+- **Spacing:** gaps between sections, cards, fields and buttons follow the same scale. No cramped corners next to roomy ones.
+- **Width and position:** same-type columns, labels and inputs line up. Primary actions sit in the same place on every screen (for example top right, or bottom of a form). Dialogs and panels keep a consistent width.
+- **Glitches:** stretched or squashed badges, clipped text or menus (often inside scrolling tables), overflow and unwanted horizontal scroll, overlapping layers, layout shift while loading or typing, broken or missing icons and images, colours too faint to see.
+- **Stress it:** long names and numbers, empty values, many items, narrow window, hover, focus and disabled states, loading and error states.
+
+Measure instead of eyeballing: read computed sizes and gaps (for example `getBoundingClientRect` and computed styles) for the same component on two or three screens, and compare.
+
+## The screen users live in
+
+Find the one or two screens where users spend most of their day (often while on the phone or with a customer) and give them extra attention:
+
+- Whatever helps them work (a script, a checklist, reference info) must never cover or crowd the main input.
+- Nothing jumps or reflows while they type.
+- A long form is grouped into a few titled sections in the order users think. Pre-filled values show as calm read-only text with a small edit. What is still missing is obvious; finished sections collapse.
+- Save and the "what's left" summary stay in view.
+- Nothing required is dropped. Make it feel light: bigger text, short labels, chips instead of sentences, progressive disclosure for the rest.
+
+## How to run a review
+
+1. Read the spec, UI and workflow docs, and any mockup for intent.
+2. Run the app and sign in with a test account from the project's seed or example config, on a dev or test environment only. Never use anyone's personal account or production. If the app can't run, review from the code, mockup or screenshots, and say so in the report.
+3. Walk real journeys end to end, not pages in isolation. Pick the 4 to 6 most frequent ones, such as "start of day: what do I need to do?", "add a new record", "find something", and the core daily task.
+4. Take screenshots at 1366×768 and 1920×1080. Note anything below the fold that should not be.
+5. Measure what you can: computed font sizes, contrast ratios, component sizes and gaps, clicks per task, columns and buttons per screen. Try one journey with the keyboard only.
+
+## Rules
+
+- Judge from the persona, not from your own comfort with software.
+- Every finding names a concrete screen and a concrete fix. Drop vague taste notes.
+- Report only. Do not change code unless the user asks.
+
+## Output
+
+Start with the persona (two or three lines) and the top 5 fixes to do first. Then a prioritised list, grouped by journey, each item:
+
+- **Where:** route and the part of the screen
+- **Problem:** what a user would struggle with, in their words ("I don't know what 'Score 72' means"), tagged with its lens
+- **Fix:** a concrete change (move, rename, group, collapse, enlarge, add chip, add link, remove a step)
+- **Priority:** weigh impact by how often users hit it. A small annoyance met 50 times a day can outrank a big one met once a month.
+  - **P1:** blocks or confuses daily work, or fails accessibility on a daily screen
+  - **P2:** slows people down or adds load
+  - **P3:** polish, including most visual glitches (P2 on a daily screen)
+
+Also list what already works well, so it is kept.
+
+Keep the report concise and readable for the same audience. Save it as `docs/ux-review-<date>.md` unless the project has another place for reviews. Keep it out of git if the screenshots show real data. Offer to turn agreed P1 and P2 items into fixes.
