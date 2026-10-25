@@ -123,7 +123,7 @@ Find the one or two screens where users spend most of their day (often while on 
 
 ## How to run a review
 
-1. Read the spec, UI and workflow docs, and any mockup for intent.
+1. Read the DESIGN.md if there is one, the spec, UI and workflow docs, and any mockup for intent. Judge screens against the project's own design rules first; for building or changing the design system itself, use simple-design.
 2. Run the app and sign in with a test account from the project's seed or example config, on a dev or test environment only. Never use anyone's personal account or production. If the app can't run, review from the code, mockup or screenshots, and say so in the report.
 3. Walk real journeys end to end, not pages in isolation. Pick the 4 to 6 most frequent ones, such as "start of day: what do I need to do?", "add a new record", "find something", and the core daily task.
 4. Take screenshots at 1366×768 and 1920×1080. Note anything below the fold that should not be.

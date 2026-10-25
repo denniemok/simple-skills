@@ -18,6 +18,7 @@ Each skill is short, concise, and does one job. No long checklists, no over-engi
 | `simple-debug` | Find serious bugs before ship | No |
 | `simple-code-review` | Review quality, security, and maintainability | Yes |
 | `simple-ux-review` | Usability review through the eyes of busy, non-technical everyday users | No |
+| `simple-design` | Set up or follow a DESIGN.md and code tokens, with UI craft rules for building screens | No |
 | `simple-refactor` | Minimal refactor, remove redundancy (DRY) | No |
 | `simple-full-refactor` | Whole-repo refactor, plus leftover and unused file cleanup | Yes |
 | `simple-restructure` | Group files into domain folders, no logic changes | Yes |
@@ -125,6 +126,7 @@ simple-skills/
 ├── simple-debug/                  # Serious bug hunt
 ├── simple-code-review/            # Code review
 ├── simple-ux-review/              # Usability review
+├── simple-design/                 # Design system and DESIGN.md
 ├── simple-refactor/               # Minimal DRY refactor
 ├── simple-full-refactor/          # Whole-repo refactor and cleanup
 ├── simple-restructure/            # Domain-based file layout
