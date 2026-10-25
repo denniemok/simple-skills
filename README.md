@@ -126,6 +126,8 @@ simple-skills/
 ├── simple-debug/                  # Serious bug hunt
 ├── simple-code-review/            # Code review
 ├── simple-ux-review/              # Usability review
+│   ├── SKILL.md                   # Process, modes and core checklist
+│   └── references/                # Full checklist and patterns
 ├── simple-design/                 # Design system and DESIGN.md
 ├── simple-refactor/               # Minimal DRY refactor
 ├── simple-full-refactor/          # Whole-repo refactor and cleanup
