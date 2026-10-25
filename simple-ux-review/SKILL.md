@@ -107,7 +107,13 @@ Skip this lens if nothing is being replaced. Otherwise:
   - **Two lists that look alike need a reason.** When two screens show nearly the same rows, either align them and give each the other's missing actions, or raise merging them; don't let them drift apart.
   - **Colour is never the only signal.** A tinted row or dot needs words nearby or on hover saying what it means and what it does not cover.
   - **Clickable text looks clickable.** The row's own name stays the text colour and bold; every other clickable value is link colour; all of it underlines on hover and focus, in lists and in panels.
-  - Start such a review with an inventory table (screen × shared block or column: present, position, wording) and fix from one shared rule in the design docs, not screen by screen from memory.
+  - **Alike things offer the same choices.** Looking the same is half of consistency; the other half is offering the same options, tools and content. Once people learn one list, they expect every list to work like it, so a gap feels like a bug. For each family of alike components, the common set is present everywhere unless there is a stated reason:
+    - Lists: search, the same key filters where the data has them (group, person, date), the filters panel, columns, saved views and export, bulk select with the same bulk actions, the same default page size and the same row menu items.
+    - Record pages: the same header facts, tagging and following, menu order and history-type tabs.
+    - Pickers and dialogs: search, group switch, "already linked" marks, Esc and the same footer.
+    - Words and defaults: the same label, empty wording and default value for the same thing.
+    A missing piece is either added or written down as a decision; never left as an accident.
+  - Start such a review with an inventory table: rows are the alike screens, columns are the shared blocks, filters, tools, actions and defaults, and each cell records present, position and wording. Fix the gaps from one shared rule in the design docs, not screen by screen from memory.
 
 ## Visual consistency and glitches
 
