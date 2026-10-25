@@ -87,6 +87,13 @@ Skip this lens if nothing is being replaced. Otherwise:
 - **Chips, not strings, in moderation.** Facts joined into one line with periods, pipes, slashes or dots ("Senior · Full-time · HK · 3 days ago", "Hot | Jumpy | Blacklisted") are hard to scan. Show status, stage, source and flags as coloured chips, and key facts as labelled values or icons with text. The same chip means the same thing everywhere. But too many badges, icons and colours tire the eyes and add load: use a chip only for what users scan or filter by, keep strong colour for meaning, and leave the rest neutral or plain text. A row with more than 3 or 4 chips, or a screen where everything is a badge, is a finding.
 - **No AI slop.** Generic, machine-made look and copy makes the app feel cheap and untrustworthy. Flag decorative gradients, sparkle or emoji icons, an icon on every heading, cards nested in cards, heavy shadows and rounding, and filler copy ("Unlock the power of…", "Seamlessly manage…"). Flag helper text that only repeats the label, and long chatty sentences where a short label would do. Every element and word should earn its place.
 - **Not too plain either.** The opposite failure is a screen of text only: same size, same weight, no colour, no icons, no grouping. Nothing stands out, so users don't know where to look, feel overwhelmed and lose focus. Each screen needs one clear focal point (the key fact or the main action), a visible hierarchy (size, weight, spacing, sections), and a few well-chosen chips, icons or accent colour to guide the eye. Aim for calm and guided, not decorated and not bare.
+- **Once the big picture is right, the gaps are in the links and the details.** When each screen works on its own, what still feels unpolished is how records connect and whether alike things match. Look for these:
+  - **Same thing, same place.** Side panels or previews may each lead with what matters most on their screen, but the blocks they share (name header, contact, status, Open full record, main actions) sit in the same order and look in every one, and none is missing where the others have it. The same goes for column menus and related lists: same column names and order, and shared defaults where the lists are alike.
+  - **A record shown inside another acts like the real one.** A related row on a record page (an order on a customer, a task on a project) offers what its own page does: the main actions, the status chip, the preview, a jump to where it lives. A dead row that only links away is a finding.
+  - **Two lists that look alike need a reason.** When two screens show nearly the same rows, either align them and give each the other's missing actions, or raise merging them; don't let them drift apart.
+  - **Colour is never the only signal.** A tinted row or dot needs words nearby or on hover saying what it means and what it does not cover.
+  - **Clickable text looks clickable.** The row's own name stays the text colour and bold; every other clickable value is link colour; all of it underlines on hover and focus, in lists and in panels.
+  - Start such a review with an inventory table (screen × shared block or column: present, position, wording) and fix from one shared rule in the design docs, not screen by screen from memory.
 
 ## Visual consistency and glitches
 
@@ -116,7 +123,8 @@ Find the one or two screens where users spend most of their day (often while on 
 2. Run the app and sign in with a test account from the project's seed or example config, on a dev or test environment only. Never use anyone's personal account or production. If the app can't run, review from the code, mockup or screenshots, and say so in the report.
 3. Walk real journeys end to end, not pages in isolation. Pick the 4 to 6 most frequent ones, such as "start of day: what do I need to do?", "add a new record", "find something", and the core daily task.
 4. Take screenshots at 1366×768 and 1920×1080. Note anything below the fold that should not be.
-5. Measure what you can: computed font sizes, contrast ratios, component sizes and gaps, clicks per task, columns and buttons per screen. Try one journey with the keyboard only.
+5. Measure what you can: computed font sizes, contrast ratios, component sizes and gaps, clicks per task, columns and buttons per screen. Try one journey with the keyboard only, and one with reduced motion on.
+6. For a polish round, also walk the cross-links: from each record, open every other record it shows and note missing links, missing actions and the same block shown differently.
 
 ## Rules
 
