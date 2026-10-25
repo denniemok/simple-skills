@@ -53,13 +53,13 @@ The full text of each point is in `references/checklist.md`.
 4. **Not overwhelming:** frequency decides what shows; explanations in tooltips; one quiet status indicator; summaries without zeros.
 5. **Size and readability:** body 14 px or more; local date and number formats; times say what they refer to.
 6. **Eye comfort for a full day:** off-white surfaces, no light-grey small text, 60–80 character lines, minimal motion, reduced motion that still moves spinners.
-7. **Accessible (WCAG 2.2 AA):** contrast, keyboard and focus, 24–44 px targets, 200% zoom, nothing only on hover, colour with words.
+7. **Accessible (WCAG 2.2 AA):** contrast, keyboard and focus, a skip link, 24–44 px targets, 200% zoom, nothing only on hover, colour with words.
 8. **Harmony:** one accent, a few type steps, one icon style, one primary button per area.
 9. **Flow and wayfinding:** same words and formats everywhere, one-click links between records, things grouped by subject, tab titles, navigation counts.
 10. **Recognition over recall:** pick from what is shown; filters and choices remembered.
 11. **Prevent errors:** sensible defaults, inline validation, disabled choices with the reason beside them.
 12. **Feedback and control:** progress, plain confirmations, Undo, Esc and Back, unsaved-changes warning, grouped notifications, statuses that offer their action.
-13. **Forms:** labels above, one required-field convention, units that follow the choice, "already linked" marks, grouped choices that show their group, one dialog pattern.
+13. **Forms:** labels above, one required-field convention, units that follow the choice, "already linked" marks, grouped choices that show their group, one dialog pattern, one surface per action.
 14. **Tables:** two-line main cells, quiet empties, group headers, no all-empty columns, read-first values, a still two-row toolbar, a few quick filters with all filters in one panel.
 15. **Empty and first-use states:** say what to do next, with the button inside; hide filters on an empty unfiltered list.
 
