@@ -3,7 +3,7 @@ name: simple-ux-review
 description: Review an app's screens and workflows through the eyes of its real everyday users, often busy, not tech-savvy, and attached to the tools they use today, and produce a prioritised list of usability fixes. Use when the user asks for a UX, UI or workflow review, an "independent review", or "is this easy to use".
 metadata:
   author: denniemok
-  version: "1.1.0"
+  version: "1.2.0"
 license: MIT
 ---
 
@@ -13,7 +13,7 @@ An independent review of how the app feels to the people who will use it every d
 
 This file is the process and the core checklist. The detail lives in two references, read when the review needs them:
 
-- `references/checklist.md`: the full text of the 15 points below.
+- `references/checklist.md`: the full text of the 16 points below.
 - `references/patterns.md`: patterns to check on every screen, visual consistency and glitches, and the screen users live in.
 
 ## Pick the mode
@@ -51,7 +51,7 @@ The full text of each point is in `references/checklist.md`.
 2. **Most-needed information first:** the 3–5 key facts fit the first screen at 1366 and 1920; wide screens keep related things close; page headers stay short.
 3. **Few steps for frequent work:** more than 2 clicks for a many-times-a-day task is a finding.
 4. **Not overwhelming:** frequency decides what shows; explanations in tooltips; one quiet status indicator; summaries without zeros.
-5. **Size and readability:** body 14 px or more; local date and number formats; times say what they refer to.
+5. **Size and readability:** reading text 15 px, nothing people read below 14 px, 13 px only for true meta; local date and number formats; times say what they refer to.
 6. **Eye comfort for a full day:** off-white surfaces, no light-grey small text, 60–80 character lines, minimal motion, reduced motion that still moves spinners.
 7. **Accessible (WCAG 2.2 AA):** contrast, keyboard and focus, a skip link, 24–44 px targets, 200% zoom, nothing only on hover, colour with words.
 8. **Harmony:** one accent, a few type steps, one icon style, one primary button per area.
@@ -62,13 +62,14 @@ The full text of each point is in `references/checklist.md`.
 13. **Forms:** labels above, one required-field convention, units that follow the choice, "already linked" marks, grouped choices that show their group, one dialog pattern, one surface per action.
 14. **Tables:** two-line main cells, quiet empties, group headers, no all-empty columns, read-first values, a still two-row toolbar, a few quick filters with all filters in one panel.
 15. **Empty and first-use states:** say what to do next, with the button inside; hide filters on an empty unfiltered list.
+16. **Simple enough (less is more):** a 5-second first look finds one focal point and a calm screen; count what competes for the eye; fold before adding; a slow learner can do their usual task without help.
 
 The patterns to look for on every screen are in `references/patterns.md`. They include: read first, actions where the need comes up, each fact once, counts agree, logs that read like a story, empty key facts that prompt, stale waiting cues, danger last in menus, cards without empty lines, clean data, hiding what isn't there yet, chips in moderation, no AI slop, not too plain, links and details, alike things offering the same choices, visual consistency and one selected look, details that show care, and the screen users live in.
 
 ## How to run a full round
 
 1. **Load and read.** Load this skill and both references. Read the DESIGN.md if there is one, the spec, UI and workflow docs, and any mockup for intent. Judge screens against the project's own design rules first; for building or changing the design system itself, use simple-design.
-2. **Sign in** with a test account from the project's seed or example config, on a dev or test environment only. Never use anyone's personal account or production. If the app can't run, review from the code, mockup or screenshots, and say so.
+2. **Sign in** with a test account from the project's seed or example config, on a dev or test environment only. Never use anyone's personal account or production, and load credentials from the environment without printing them. List the data states the journeys need (an old record, a card moved back, an error state) and say which the seed lacks, so the report says what could not be seen. If the app can't run, review from the code, mockup or screenshots, and say so.
 3. **Walk journeys end to end,** not pages in isolation: the 4 to 6 most frequent ones, such as "start of day: what do I need to do?", "add a new record", "find something" and the core daily task. Flow problems only show up this way. Ask before any step that writes real data or sends something, and clean up what the review created. Toast actions such as Undo vanish on reload: trigger and click them in one browser session, or the review leaves a real change behind.
 4. **Screenshot** at 1366 × 768 and 1920 × 1080 in the default theme. Note anything below the fold that should not be.
 5. **Try three ways in:** one journey with the keyboard only, one with reduced motion on, and one at 200% zoom.
