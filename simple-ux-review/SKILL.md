@@ -3,7 +3,7 @@ name: simple-ux-review
 description: Review an app's screens and workflows through the eyes of its real everyday users, often busy, not tech-savvy, and attached to the tools they use today, and produce a prioritised list of usability fixes. Use when the user asks for a UX, UI or workflow review, an "independent review", or "is this easy to use".
 metadata:
   author: denniemok
-  version: "1.2.0"
+  version: "1.3.0"
 license: MIT
 ---
 
@@ -11,9 +11,10 @@ license: MIT
 
 An independent review of how the app feels to the people who will use it every day. The aim is a tool that adds no burden: better than what they use today, humane, and easy for people who are not fast with computers. The spec says *what* the app does; this review is about *how it feels*.
 
-This file is the process and the core checklist. The detail lives in two references, read when the review needs them:
+This file is the process and the core checklist. The detail lives in three references, read when the review needs them:
 
 - `references/checklist.md`: the full text of the 16 points below.
+- `references/validation.md`: test cases and the evidence to collect for each.
 - `references/patterns.md`: patterns to check on every screen, visual consistency and glitches, and the screen users live in.
 
 ## Pick the mode
@@ -66,21 +67,29 @@ The full text of each point is in `references/checklist.md`.
 
 The patterns to look for on every screen are in `references/patterns.md`. They include: read first, actions where the need comes up, each fact once, counts agree, logs that read like a story, empty key facts that prompt, stale waiting cues, danger last in menus, cards without empty lines, clean data, hiding what isn't there yet, chips in moderation, no AI slop, not too plain, links and details, alike things offering the same choices, visual consistency and one selected look, details that show care, and the screen users live in.
 
+## Review method
+
+For each proposed change, name the user's decision, the facts they need and where each affected fact stays reachable. Compare reading effort, clicks and scroll cost before and after. A prettier empty screen does not prove that populated daily work improved: the test is comfortable work with the information needed to act, so a sparse page that hides the answer fails, and a detailed page with a clear structure can pass. Limits in this skill are defaults for review, not permission to hide essential facts or shrink text; explain a justified exception with the task it supports.
+
+Where the project has its own design rules, they win over this skill. Raise a disagreement instead of working around it.
+
 ## How to run a full round
 
-1. **Load and read.** Load this skill and both references. Read the DESIGN.md if there is one, the spec, UI and workflow docs, and any mockup for intent. Judge screens against the project's own design rules first; for building or changing the design system itself, use simple-design.
+1. **Load and read.** Load this skill and its references. Read the DESIGN.md if there is one, the spec, UI and workflow docs, and any mockup for intent. Judge screens against the project's own design rules first; for building or changing the design system itself, use simple-design.
 2. **Sign in** with a test account from the project's seed or example config, on a dev or test environment only. Never use anyone's personal account or production, and load credentials from the environment without printing them. List the data states the journeys need (an old record, a card moved back, an error state) and say which the seed lacks, so the report says what could not be seen. If the app can't run, review from the code, mockup or screenshots, and say so.
-3. **Walk journeys end to end,** not pages in isolation: the 4 to 6 most frequent ones, such as "start of day: what do I need to do?", "add a new record", "find something" and the core daily task. Flow problems only show up this way. Ask before any step that writes real data or sends something, and clean up what the review created. Toast actions such as Undo vanish on reload: trigger and click them in one browser session, or the review leaves a real change behind.
+3. **Walk journeys end to end,** not pages in isolation: the 4 to 6 most frequent ones, such as "start of day: what do I need to do?", "add a new record", "find something" and the core daily task. Flow problems only show up this way. Time the most frequent task as both the experienced and the least experienced user. Ask before any step that writes real data or sends something, and clean up what the review created. Toast actions such as Undo vanish on reload: trigger and click them in one browser session, or the review leaves a real change behind.
 4. **Screenshot** at 1366 × 768 and 1920 × 1080 in the default theme. Note anything below the fold that should not be.
 5. **Try three ways in:** one journey with the keyboard only, one with reduced motion on, and one at 200% zoom.
-6. **Measure** instead of eyeballing: font sizes and contrast (computed CSS), component sizes and gaps side by side, clicks per task, columns and buttons per screen.
-7. **Inventory alike things:** for lists, record pages, side menus, pickers and dialogs, make a table of shared blocks, filters, tools, actions, defaults and selected styles, and mark the gaps.
+6. **Measure** instead of eyeballing (cases in `references/validation.md`): font sizes and contrast (computed CSS), component sizes and gaps side by side, clicks per task, columns and buttons per screen.
+7. **Inventory alike things:** for lists, record pages, side menus, pickers and dialogs, make a table of shared blocks, filters, tools, actions, defaults, clearing, focus, loading and error states and selected styles, and mark the gaps. Include screens reached directly from a daily journey: updating a shared control is not the same as reviewing the screen it leads to.
 8. **Walk the cross-links:** from each record, open every other record it shows.
-9. **Record new patterns:** when a finding isn't covered by this skill, add it to the right reference file (or to the project's own UX skill).
+9. **Record once:** a new rule goes in the project's design docs, its evidence in the project's review notes, and work to do in its backlog. When a finding isn't covered by this skill, add it to the right reference file (or to the project's own UX skill).
 
 ## Rules
 
 - Judge from the persona, not from your own comfort with software.
+- Run each journey through the stress cases (long values, missing data, conflicting data, old records, each role, narrow width), then ask of every screen: would someone new here understand it and know where to click next?
+- Mark what wasn't tested, and say what kind of evidence each finding rests on (`references/validation.md`).
 - Every finding names a concrete screen and a concrete fix. Drop vague taste notes.
 - Balance: polish what is there; don't ask for redesigns the spec doesn't support.
 - Report only. Do not change code unless the user asks.
