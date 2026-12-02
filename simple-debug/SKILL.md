@@ -3,7 +3,7 @@ name: simple-debug
 description: Find serious bugs before ship, or trace a reported bug to its root cause. Use when the user asks to debug, hunt bugs, or find why something breaks. Reports only, does not fix unless asked.
 metadata:
   author: denniemok
-  version: "1.1.0"
+  version: "1.2.0"
 license: MIT
 ---
 
@@ -26,7 +26,10 @@ Ignore style issues, harmless edge cases, and personal preferences.
 ## Rules
 
 - Read the code paths involved before claiming a bug. Trace real inputs through the logic.
+- With a symptom, reproduce it first when you can, and read the actual state instead of guessing.
 - With a symptom, look for a common cause first, such as one helper or shared state behind several screens, before listing places one by one.
+- Before suggesting a guard, ask whether the bad state should exist at all. If not, the fix belongs where that state was produced, and a guard would only hide it.
+- If fixes for the same symptom have already failed twice, write down the assumption they shared and test it before suggesting another.
 - When you find a bug, search for the same pattern elsewhere and report the copies together.
 - A search hit is a lead, not a finding. Open the line before you report it.
 - If the bug may already have damaged data, say how to count the affected rows with a read-only query. Do not run it against a real database without asking.
