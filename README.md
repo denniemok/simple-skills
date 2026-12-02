@@ -23,7 +23,7 @@ Each skill is short, concise, and does one job. No long checklists, no over-engi
 | `simple-refactor` | Minimal refactor, remove redundancy (DRY). Changed files by default, the whole repo with unused file cleanup when asked | No |
 | `simple-restructure` | Group files into domain folders, no logic changes | Yes |
 | `simple-commit` | Conventional commits, split into atomic commits when needed, with a secrets and junk-file check | No |
-| `simple-text` | Clean up text formatting and punctuation | No |
+| `simple-text` | Clean up text formatting, punctuation, and AI filler in English prose | No |
 | `simple-cloudflare` | Guided Cloudflare setup: DNS, SSL, caching, headers, email anti-spoofing | No |
 | `simple-supabase` | Guided Supabase setup: schema, RLS, keys, auth | No |
 | `simple-launch` | Pre-launch checklist: secrets sweep, metadata, SEO, performance | Yes |

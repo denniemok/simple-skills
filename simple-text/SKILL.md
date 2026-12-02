@@ -1,9 +1,9 @@
 ---
 name: simple-text
-description: Clean up text punctuation and readability, such as semicolons, long dashes, ranges, brackets, overloaded sentences, and ellipsis. Use when the user asks to clean up or tidy text, or as the final pass of simple-chinese and simple-cantonese.
+description: Clean up text punctuation and readability, such as semicolons, long dashes, ranges, brackets, overloaded sentences, ellipsis, and AI filler in English prose. Use when the user asks to clean up or tidy text, or as the final pass of simple-chinese and simple-cantonese.
 metadata:
   author: denniemok
-  version: "1.2.0"
+  version: "1.3.0"
 license: MIT
 ---
 
@@ -32,6 +32,15 @@ Clean the given text with the rules below. Keep the meaning, tone, and wording a
 - Remove decorative emojis in headings and bullets, keep them only when the source clearly uses them on purpose
 - Remove excessive bold and italics, keep them only for real emphasis
 - Remove invisible characters such as zero-width spaces and non-breaking spaces, and collapse double spaces
+
+## English prose
+
+- Cut filler: "in order to" becomes "to", and drop "it is important to note that"
+- Use the plain word: "use", not "utilize" or "leverage", and "is" or "has", not "serves as" or "boasts"
+- Drop AI vocabulary such as delve, crucial, pivotal, showcase, underscore, foster, and landscape
+- Replace "not just X, but Y" with the point itself
+- Cut trailing "-ing" phrases that add no fact, such as ", ensuring a smooth experience"
+- Cut chatbot openers and closers, such as "Great question" or "I hope this helps"
 
 ## Do not touch
 
