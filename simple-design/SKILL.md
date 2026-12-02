@@ -1,9 +1,9 @@
 ---
 name: simple-design
-description: Set up, follow, or refresh a project's visual design system (a DESIGN.md plus code tokens) and apply UI craft rules when building or restyling screens. Use when the user asks for a design direction, a DESIGN.md, a new screen's look, a restyle, a theme, or "make it look better". For judging usability of existing screens, use simple-ux-review instead.
+description: Set up, follow, or refresh a project's visual design system (a DESIGN.md plus code tokens) and apply UI craft rules when building or restyling screens. Use when the user asks for a design direction, a DESIGN.md, a new screen's look, a restyle, a theme, or "make it look better".
 metadata:
   author: denniemok
-  version: "1.0.0"
+  version: "1.0.1"
 license: MIT
 ---
 
@@ -77,7 +77,6 @@ Defaults to start from; the project's own rules win.
 
 - Build with the tokens and shared components only. A value that isn't a token is a finding, not a shortcut.
 - Render at the target sizes (for example 1366 × 768 and 1920 × 1080, plus phone if used) in the default theme, and compare against the DESIGN.md and the reference lock. Fix any drift.
-- Then review usability with simple-ux-review.
 
 ## Rules
 
