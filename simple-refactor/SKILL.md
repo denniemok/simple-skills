@@ -3,7 +3,7 @@ name: simple-refactor
 description: Refactor code with minimal changes to remove redundancy (DRY) and improve readability, without changing behavior. Use after finishing a series of modules or a phase, or when the user asks to refactor, clean up, or reduce duplication.
 metadata:
   author: denniemok
-  version: "1.0.0"
+  version: "1.1.0"
 license: MIT
 ---
 
@@ -37,6 +37,7 @@ Refactor what the user points at. If nothing is specified, use the files changed
 - Prefer small edits over sweeping changes.
 - Extract only when the duplication is meaningful. Two similar lines are not a reason to add an abstraction.
 - Do not add layers that bring indirection without clear benefit.
+- Split a file because it does more than one job, never to meet a line count. A long file that hangs together stays as it is.
 - Keep comments and move them with the code they describe.
 - Follow the repo's existing naming, style, and file layout.
 
