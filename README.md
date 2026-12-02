@@ -30,7 +30,6 @@ Each skill is short, concise, and does one job. No long checklists, no over-engi
 | `simple-readme` | Write or update a developer-focused README | No |
 | `simple-chinese` | Natural, concise written Chinese with Hong Kong wording for docs and UI copy | No |
 | `simple-cantonese` | Natural Hong Kong spoken Cantonese copy | No |
-| `simple-pdf` | Short reference PDF in Hong Kong written Chinese for non-technical colleagues | No |
 
 ### Why some skills are manual only
 
@@ -44,7 +43,7 @@ Manual only skills set `disable-model-invocation: true`, so the agent never runs
 | `simple-full-refactor` | Edits the whole repo and deletes unused files |
 | `simple-code-review` | A broad review that overlaps built-in review commands, so you pick the moment |
 
-All other skills load automatically when the task matches. Other skills rely on this: the language skills and `simple-pdf` run `simple-text-cleanup`. To change a skill, add or remove `disable-model-invocation: true` in its `SKILL.md` frontmatter.
+All other skills load automatically when the task matches. Other skills rely on this: the language skills run `simple-text-cleanup`. To change a skill, add or remove `disable-model-invocation: true` in its `SKILL.md` frontmatter.
 
 ### No AI attribution
 
@@ -118,9 +117,6 @@ simple-skills/
 │   └── template.md                # README skeleton
 ├── simple-chinese/                # Written Chinese
 ├── simple-cantonese/              # Spoken Cantonese
-├── simple-pdf/                    # Reference PDF for colleagues
-│   ├── SKILL.md
-│   └── template.html              # A4 page skeleton and styles
 ├── LICENSE
 └── README.md
 ```
