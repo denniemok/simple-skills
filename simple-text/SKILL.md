@@ -1,13 +1,13 @@
 ---
-name: simple-text-cleanup
+name: simple-text
 description: Clean up text punctuation and readability, such as semicolons, long dashes, ranges, brackets, overloaded sentences, and ellipsis. Use when the user asks to clean up or tidy text, or as the final pass of simple-chinese and simple-cantonese.
 metadata:
   author: denniemok
-  version: "1.0.1"
+  version: "1.1.0"
 license: MIT
 ---
 
-# Simple Text Cleanup
+# Simple Text
 
 Clean the given text with the rules below. Keep the meaning, tone, and wording as they are. Only change what a rule requires.
 

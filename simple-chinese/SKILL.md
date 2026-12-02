@@ -9,7 +9,7 @@ description: >-
   spoken Cantonese.
 metadata:
   author: denniemok
-  version: "1.1.0"
+  version: "1.1.1"
 license: MIT
 ---
 
@@ -147,7 +147,7 @@ Use `8 - 10` for numeric ranges.
 4. Diagnose: robotic function words, telegram style, `的` pile-ups, weak verbs, AI patterns, non-HK wording, or too slangy.
 5. Rewrite: same meaning, plain everyday words, Hong Kong wording, clearer order.
 6. Read it back as a Hong Konger. If it sounds like a circular, a translation, or a list of notes, loosen it: add back a connector, swap 此 for 這, join two choppy lines.
-7. Run a light `simple-text-cleanup` pass. Do not over-apply: keep good sentences, do not split clear short lines, do not make UI copy sound like a command, do not remove `→` in step flows. Meaning and voice first, punctuation second.
+7. Run a light `simple-text` pass. Do not over-apply: keep good sentences, do not split clear short lines, do not make UI copy sound like a command, do not remove `→` in step flows. Meaning and voice first, punctuation second.
 8. Verify: facts intact, variables (`{name}`, `{time}`), HTML tags, and links unbroken.
 
 ## Before / after

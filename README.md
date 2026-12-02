@@ -22,7 +22,7 @@ Each skill is short, concise, and does one job. No long checklists, no over-engi
 | `simple-full-refactor` | Whole-repo refactor, plus leftover and unused file cleanup | Yes |
 | `simple-restructure` | Group files into domain folders, no logic changes | Yes |
 | `simple-commit` | Conventional commits, split into atomic commits when needed, with a secrets and junk-file check | No |
-| `simple-text-cleanup` | Clean up text formatting and punctuation | No |
+| `simple-text` | Clean up text formatting and punctuation | No |
 | `simple-cloudflare` | Guided Cloudflare setup: DNS, SSL, caching, headers, email anti-spoofing | No |
 | `simple-supabase` | Guided Supabase setup: schema, RLS, keys, auth | No |
 | `simple-launch` | Pre-launch checklist: secrets sweep, metadata, SEO, performance | Yes |
@@ -43,7 +43,7 @@ Manual only skills set `disable-model-invocation: true`, so the agent never runs
 | `simple-full-refactor` | Edits the whole repo and deletes unused files |
 | `simple-code-review` | A broad review that overlaps built-in review commands, so you pick the moment |
 
-All other skills load automatically when the task matches. Other skills rely on this: the language skills run `simple-text-cleanup`. To change a skill, add or remove `disable-model-invocation: true` in its `SKILL.md` frontmatter.
+All other skills load automatically when the task matches. Other skills rely on this: the language skills run `simple-text`. To change a skill, add or remove `disable-model-invocation: true` in its `SKILL.md` frontmatter.
 
 ### No AI attribution
 
@@ -107,7 +107,7 @@ simple-skills/
 ├── simple-full-refactor/          # Whole-repo refactor and cleanup
 ├── simple-restructure/            # Domain-based file layout
 ├── simple-commit/                 # Commit message and git flow
-├── simple-text-cleanup/           # Text formatting cleanup
+├── simple-text/                   # Text formatting cleanup
 ├── simple-cloudflare/             # Cloudflare setup guide
 ├── simple-supabase/               # Supabase setup guide
 ├── simple-launch/                 # Pre-launch checklist

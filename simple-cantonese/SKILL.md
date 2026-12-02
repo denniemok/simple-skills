@@ -8,7 +8,7 @@ description: >-
   it stiff or over-concise.
 metadata:
   author: denniemok
-  version: "1.0.0"
+  version: "1.0.1"
 license: MIT
 ---
 
@@ -100,7 +100,7 @@ Use `**bold**` for actions, numbers, and UI labels, and `→` for step flows.
 3. Replace 書面語 with spoken phrasing. Expand if the draft is too clipped.
 4. Cut brochure hype, not conversational glue.
 5. Read aloud. If it sounds like notes or a slogan, add a connector or particle.
-6. Run a light `simple-text-cleanup` pass: remove `；` and connector dashes, fix ranges as `8 - 10`, fold interrupting brackets into the sentence. Do not strip particles or reassurance, do not collapse connectors into notes, do not remove `→` in step flows, do not flatten natural `！`. Spoken flow first, punctuation second.
+6. Run a light `simple-text` pass: remove `；` and connector dashes, fix ranges as `8 - 10`, fold interrupting brackets into the sentence. Do not strip particles or reassurance, do not collapse connectors into notes, do not remove `→` in step flows, do not flatten natural `！`. Spoken flow first, punctuation second.
 7. Bold UI labels and key numbers. Run the project build or lint if source files changed.
 
 ## Examples
