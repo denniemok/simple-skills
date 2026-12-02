@@ -3,7 +3,7 @@ name: simple-supabase
 description: Guide the user through a secure Supabase setup, including project, schema, row level security, keys, auth, and environment variables. Use when the user asks to set up, audit, or secure Supabase, or asks about RLS or key exposure. Not for ordinary queries in app code.
 metadata:
   author: denniemok
-  version: "1.2.2"
+  version: "1.3.2"
 license: MIT
 ---
 
@@ -24,7 +24,11 @@ Read the repo first (README, `.env.example`, existing SQL, client and server cod
 
 1. Create the project in the dashboard and choose the region closest to the users or the server.
 2. In the creation options:
-   - Turn on Automatic RLS, so new tables get row level security enabled by default. It only applies to tables created afterwards, so still enable RLS on any existing table (section 5).
+   - Turn on Automatic RLS, so new tables get row level security enabled by default. It only applies to tables created afterwards, so still enable RLS on any existing table (section 5). It adds `public.rls_auto_enable()`, a `security definer` function that `anon` and `authenticated` can call through the API, so revoke its execute. Leave the function itself alone, since Supabase manages it and the event trigger does not need the grant:
+
+     ```sql
+     revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+     ```
    - Turn on the Data API, which `supabase-js` and the REST API need. Only leave it off if the app talks to Postgres directly through a connection string and never uses `supabase-js`.
    - Leave automatic exposure of new tables off (the Data API option that grants new tables to the API roles). Each table then needs explicit grants (section 5), so nothing is reachable by accident.
 3. Free projects pause after about a week of inactivity, so note that for low-traffic apps.
@@ -46,7 +50,7 @@ Which key does the work depends on the architecture:
 
 - Client only (no backend): the browser uses the publishable key. Signed-in requests carry the user's token and run as `authenticated`, so RLS policies are the whole authorization layer.
 - With a backend: prefer forwarding the user's token to Supabase, so queries run as `authenticated` and RLS still applies if server code misses a check. Keep the secret key for work that must cross users, such as cron jobs, admin tools, and webhooks.
-- If the backend uses the secret key for everything, RLS is bypassed and all authorization lives in server code. Every query must scope itself to the current user.
+- If the backend uses the secret key for everything, RLS is bypassed and all authorization lives in server code. Every query must scope itself to the current user. Still keep RLS on with no policies, and no `anon` or `authenticated` grants, so a leaked publishable key cannot skip the server.
 
 ## 4. Schema
 
@@ -61,7 +65,6 @@ Which key does the work depends on the architecture:
 - With RLS on and no policy, the publishable key and user tokens can read and write nothing. That is the safe default for tables only the secret key touches, since it bypasses RLS.
 - Add a policy only when requests with a user's token must reach a table (from the browser, or from a backend that forwards the token), and scope it to the user, for example `using ((select auth.uid()) = user_id)`.
 - Never write `using (true)` on a table with private data.
-- Run the Security Advisor in the dashboard (Advisors) and fix what it flags.
 
 Grants decide which roles can touch a table at all, and RLS decides which rows. With automatic exposure off, grant only the role that actually reaches each table, in the schema file next to the table. Pick by who talks to the table:
 
@@ -83,8 +86,43 @@ grant select, insert, update, delete on public.<table> to service_role;
 RLS only protects tables. The publishable key is public (it sits in the bundle when it is in a `NEXT_PUBLIC_` or `VITE_` variable), so anything in an exposed schema that it can reach is public too:
 
 - Views run with their owner's rights by default, so a view can bypass the RLS of the tables under it. Create views with `security_invoker = true`, or keep them out of the exposed schema.
-- Functions in `public` can be called through the API. A `security definer` function runs with its owner's rights and can bypass RLS, so avoid it unless needed, and set `search_path` on it. Revoke execute from `anon` and `authenticated` on functions the browser should not call.
-- Prefer a private schema for helper views and functions, and expose only what the browser needs.
+- Materialized views have no RLS at all. Keep them out of the exposed schema.
+- Functions in `public` can be called through the API. A `security definer` function runs with its owner's rights and can bypass RLS, so avoid it unless needed, and set `search_path = ''` on it.
+- Postgres grants execute on every new function to `PUBLIC`, which includes `anon`. Revoking from `anon` alone does nothing, so revoke from `public` too, then grant back only the role that should call it:
+
+  ```sql
+  revoke execute on function public.<fn>() from public, anon, authenticated;
+  grant execute on function public.<fn>() to authenticated;  -- only if the browser calls it
+
+  -- Stop new functions in public from being callable by everyone:
+  alter default privileges in schema public revoke execute on functions from public;
+  ```
+
+### Exposed and private schemas
+
+A schema is exposed when it is listed under Project Settings, API, Exposed schemas. Only exposed schemas are reachable through the Data API. `private` is just a convention, any unexposed schema works the same way.
+
+- Policies, triggers, and other SQL can still use objects in a private schema, for example `using ((select private.is_admin()))`.
+- Place objects by who calls them:
+
+  | Object | Schema |
+  |--------|--------|
+  | Tables, views, and RPC functions the browser queries | `public`, with RLS, `security_invoker` views, and `security invoker` functions |
+  | RLS helpers, trigger functions | `private` |
+  | `security definer` functions | `private`, with `search_path = ''` |
+  | Internal tables (audit logs, job queues) | `private` |
+
+- A `security_invoker` view in `public` over a table in `private` runs as the caller, so grant `usage` on the schema and `select` on the table to `authenticated`. The table is still not reachable through the API, since its schema is not exposed.
+- The secret key bypasses RLS, not exposure. Through the Data API it cannot reach an unexposed schema. A server that needs a private schema either connects to Postgres directly, or exposes the schema and grants it to `service_role` only:
+
+  ```sql
+  grant usage on schema private to service_role;
+  grant all on all tables in schema private to service_role;
+  alter default privileges in schema private grant all on tables to service_role;
+  revoke all on schema private from anon, authenticated;
+  ```
+
+  Then call it with `supabase.schema('private').from('<table>')`. Once exposed, only the grants protect it, so do not skip the revoke.
 
 ## 6. Auth
 
@@ -121,6 +159,10 @@ For roles (admin, editor, and so on), keep them in a roles table keyed by `user_
 
 ## 9. Verify
 
+- After running the schema, open Advisors, Security Advisor in the dashboard, and click Rerun linter. Fix every error, and fix or knowingly accept each warning. Common ones:
+  - `rls_auto_enable` callable by `anon` or `authenticated`: revoke its execute (section 2).
+  - Leaked password protection disabled: turn it on under Authentication if the plan allows it. On the Free plan, accept it.
+- Check the Performance Advisor too, for missing indexes and slow policies.
 - Check grants and RLS in the SQL editor. Expect only the roles and actions from section 5, and `rowsecurity` true on every table:
 
   ```sql
@@ -135,6 +177,14 @@ For roles (admin, editor, and so on), keep them in a roles table keyed by `user_
   ```
 
   The owner role (`postgres`) has every privilege, which is normal. Look for unexpected `anon` or `service_role` rows.
+- List the functions `anon` can call. Expect none, or only ones meant to be public:
+
+  ```sql
+  select p.proname, p.prosecdef as security_definer
+  from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+  where n.nspname = 'public'
+    and has_function_privilege('anon', p.oid, 'execute');
+  ```
 - With only the publishable key, query a private table through the REST API. Expect an empty result or a permission error, never rows. Do the same for every view, and try calling each function.
 - Sign in as a normal user and confirm they cannot read another user's rows.
 - Check the built client bundle for the secret key. It must not appear.
@@ -159,9 +209,11 @@ For roles (admin, editor, and so on), keep them in a roles table keyed by `user_
 - Automatic RLS, Data API, and automatic table exposure chosen at project creation
 - RLS on for every public table, no `using (true)` on private data
 - Explicit grants per table, no `anon` on private data, no unused `service_role`
-- Views use `security_invoker`, functions are not needlessly `security definer`, and execute is revoked where the browser should not call them
+- Views use `security_invoker`, no materialized views in exposed schemas
+- Functions are not needlessly `security definer`, and execute is revoked from `public` where the browser should not call them
+- Helpers, trigger functions, and internal tables in an unexposed schema
 - Secret key server only, publishable key in the client
 - `.env.example` complete, real env files ignored by git
 - Auth URLs, sign-up setting, and server-side token checks set
-- Security Advisor clean
+- Security Advisor clean, or only knowingly accepted warnings left
 - Verification steps pass
