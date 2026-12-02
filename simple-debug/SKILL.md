@@ -3,7 +3,7 @@ name: simple-debug
 description: Find serious bugs before ship, or trace a reported bug to its root cause. Use when the user asks to debug, hunt bugs, or find why something breaks. Reports only, does not fix unless asked.
 metadata:
   author: denniemok
-  version: "1.0.0"
+  version: "1.1.0"
 license: MIT
 ---
 
@@ -18,12 +18,18 @@ Scan for high impact issues only. Scope is the whole codebase unless the user na
 3. Corrupt data or produce invalid states
 4. Block user actions or ruin the user experience
 5. Introduce security risks or unsafe behavior
+6. Fail silently: an error caught and shown as an empty list or a blank screen, or a step marked done when its work was skipped
+7. Hide or block a working feature: a pre-check that can be wrong (still loading, cold cache, a failed call read as "off")
 
 Ignore style issues, harmless edge cases, and personal preferences.
 
 ## Rules
 
 - Read the code paths involved before claiming a bug. Trace real inputs through the logic.
+- With a symptom, look for a common cause first, such as one helper or shared state behind several screens, before listing places one by one.
+- When you find a bug, search for the same pattern elsewhere and report the copies together.
+- A search hit is a lead, not a finding. Open the line before you report it.
+- If the bug may already have damaged data, say how to count the affected rows with a read-only query. Do not run it against a real database without asking.
 - Report only what you can explain with a concrete failure scenario. Drop guesses.
 - Separate real bugs from engineering tradeoffs. Mention a tradeoff briefly, never as a bug.
 - Report only. Do not change code unless the user asks.

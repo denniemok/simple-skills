@@ -4,7 +4,7 @@ description: Review code for security, accessibility, code quality, and performa
 disable-model-invocation: true
 metadata:
   author: denniemok
-  version: "1.0.0"
+  version: "1.1.0"
 license: MIT
 ---
 
@@ -61,23 +61,25 @@ Goal: find obvious issues that hurt users. Frontend only.
 Goal: keep the code maintainable and consistent.
 
 - Duplication, extract at 3 or more identical uses
-- Functions or components doing too much, if you need "and" to describe it, split it
+- Near-copies: two components or helpers that show or do the same thing in different ways
+- Functions, components, or files doing too much, if you need "and" to describe it, split it. Size alone is not a reason
 - Deep nesting, prefer early returns and guard clauses
 - Magic numbers and strings without named constants
 - Poor naming: vague names (`data`, `temp`), misleading names, booleans without `is`/`has`/`can`/`should`
-- Missing error handling or error boundaries
+- Missing error handling, or errors swallowed so the screen shows an empty or success state
 - Boolean parameters that switch behavior, prefer two functions or components
-- Files over about 500 lines
 - `console.log` or debug leftovers in production code
 - Code written for future needs with no present use (YAGNI)
+- Overengineering: guards, waits, fallbacks, settings, limits, or confirm steps for a case nobody has met. Worst when a wrong pre-check hides or blocks a working feature. Say what still guards if it goes. Keep checks that protect people or data, such as permissions and delete guards
 
 ## 4. Performance
 
-Goal: find issues that seriously affect users.
+Goal: find issues that seriously affect users. Measure when you can, and mark findings you did not measure. Rank by total time (calls times duration), not the slowest single call.
 
 - N+1 queries, especially DB calls inside loops
-- Missing indexes on frequently queried columns
-- Large result sets loaded without pagination
+- The same query or expensive function run more than once per request
+- Missing indexes on columns a slow or frequent query filters, joins, or sorts by
+- Large result sets loaded without pagination, or offset paging deep into a large table
 - Blocking operations in async code
 - Memory leaks, such as unbounded caches or retained references
 - Missing caching for repeated expensive work
@@ -92,4 +94,4 @@ Give the total issue count, then list each issue with:
 - What is wrong, and why it matters
 - Suggested fix
 
-Only report issues you can point to in the code. Do not change code unless the user asks.
+End with what was not reviewed. Only report issues you can point to in the code, and open each search hit before you count it. Do not change code unless the user asks.

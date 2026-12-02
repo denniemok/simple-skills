@@ -3,7 +3,7 @@ name: simple-supabase
 description: Guide the user through a secure Supabase setup, including project, schema, row level security, keys, auth, and environment variables. Use when the user asks to set up, audit, or secure Supabase, or asks about RLS or key exposure. Not for ordinary queries in app code.
 metadata:
   author: denniemok
-  version: "1.3.2"
+  version: "1.4.0"
 license: MIT
 ---
 
@@ -58,6 +58,8 @@ Which key does the work depends on the architecture:
 - Make it safe to re-run: `create table if not exists`, `create index if not exists`.
 - Add checks and constraints (`not null`, `check (... in (...))`), and indexes on columns you filter or sort by.
 - Use `timestamptz` for times, and `jsonb` for flexible state.
+- Once the project holds real data, change the schema through migrations (`supabase migration new`). Never edit one that has been applied, add a new one. Regenerate the TypeScript types (`supabase gen types`) after each.
+- Wrap the per-table safety steps (enable RLS, revoke, grants) in one helper function and call it for every new table, so no table is missed.
 
 ## 5. Row level security
 

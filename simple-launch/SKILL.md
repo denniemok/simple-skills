@@ -4,7 +4,7 @@ description: Pre-launch checklist for a website or web app, covering metadata, S
 disable-model-invocation: true
 metadata:
   author: denniemok
-  version: "1.0.0"
+  version: "1.1.0"
 license: MIT
 ---
 
@@ -21,11 +21,11 @@ Check a site is ready to go live. Read the repo and the built output, then repor
 
 ## 1. Secrets sweep
 
-A leaked key is the highest impact failure, so treat any hit as a launch blocker. Search four places:
+A leaked key is the highest impact failure, so treat any hit as a launch blocker. Search so the value never reaches your output: list files and line numbers (`grep -rlE`, `grep -nE ... | cut -d: -f1,2`), not matched lines, and check an env file with a script that prints only whether each name is set. Search four places:
 
 1. Working tree. Look for known key shapes: `sk-`, `sk_live_`, `AKIA`, `ghp_`, `github_pat_`, `xoxb-`, `AIza`, `-----BEGIN PRIVATE KEY-----`, `service_role`, `secret`, `password=`, and connection strings with credentials such as `postgres://user:pass@`. Also check for JWTs starting with `eyJ`.
 2. Tracked files. Run `git ls-files` and look for `.env`, `*.pem`, `*.key`, credentials files, and database dumps. `.gitignore` must cover them, and `.env.example` must hold placeholders only.
-3. Git history. A secret deleted in a later commit is still in history. Use `gitleaks detect` or `trufflehog git file://.` if installed, otherwise `git log -p -S "<pattern>"`.
+3. Git history. A secret deleted in a later commit is still in history. Use `gitleaks detect --redact` if installed, otherwise `git log --oneline -S "<pattern>"`, which names the commits without printing the patch.
 4. Built output. Search `dist/`, `build/`, or `.next/static` for the same patterns. Client-prefixed variables (`VITE_`, `NEXT_PUBLIC_`, `PUBLIC_`) are shipped to the browser, so none of them may hold a secret key. Check that production source maps are off, or do not expose anything sensitive.
 
 Also check for:
@@ -87,6 +87,7 @@ Watch for leftover `TODO`, localhost, and default `.github.io` or `.vercel.app` 
 - HTTPS works and redirects from HTTP
 - Analytics is set up, plus a consent notice if the audience needs one
 - Error tracking or logs are reachable
+- Automatic backups are on for the database and file storage, and one restore has been tested
 - The build succeeds from a clean install
 
 ## 8. After launch

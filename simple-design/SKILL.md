@@ -3,7 +3,7 @@ name: simple-design
 description: Set up, follow, or refresh a project's visual design system (a DESIGN.md plus code tokens) and apply UI craft rules when building or restyling screens. Use when the user asks for a design direction, a DESIGN.md, a new screen's look, a restyle, a theme, or "make it look better".
 metadata:
   author: denniemok
-  version: "1.0.1"
+  version: "1.1.0"
 license: MIT
 ---
 
@@ -76,6 +76,8 @@ Defaults to start from; the project's own rules win.
 ## 7. Build and check
 
 - Build with the tokens and shared components only. A value that isn't a token is a finding, not a shortcut.
+- One component per thing: before building, search for the one that already shows this thing (a person, a status, a date, a menu) and use it. If it doesn't fit, change it for everyone. A shared component owns its own box, fill and padding, so it looks the same in every place.
+- When a screen looks raw, name why (hierarchy, spacing, alignment, density, colour), find the shared component or token that causes it, and fix it there. Show before and after screenshots.
 - Render at the target sizes (for example 1366 × 768 and 1920 × 1080, plus phone if used) in the default theme, and compare against the DESIGN.md and the reference lock. Fix any drift.
 
 ## Rules

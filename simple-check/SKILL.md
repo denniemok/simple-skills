@@ -3,26 +3,29 @@ name: simple-check
 description: Pre-ship review of the change just made, ending with a ship verdict. Use after finishing a feature or fix, or when the user asks to check, verify, or sanity-check changes. Reports only.
 metadata:
   author: denniemok
-  version: "1.1.0"
+  version: "1.2.0"
 license: MIT
 ---
 
 # Simple Check
 
-Evaluate the change that was just made, not the whole codebase. Scope is the current diff (`git diff` and `git diff --staged`), or the files changed in this session if there is no diff.
+Evaluate the change that was just made, not the whole codebase. Scope is the current diff (`git diff` and `git diff --staged`, plus new untracked files from `git status`, which `git diff` does not show), or the files changed in this session if there is no diff.
 
 ## Criteria
 
 1. The change is logically correct and does what was intended
 2. Existing functionality is intact, with no regressions, broken flows, or side effects
-3. Related code is updated too, such as call sites, types, and tests
+3. Related code is updated too, such as call sites, types, and tests. If the change fixes one instance of a pattern, the other places with the same pattern are fixed too or listed
 4. Docs match the change: README, CLAUDE.md or AGENTS.md, docs folders, and other info files. Check features, setup steps, commands, env vars, config, and file trees that the change affects
-5. Naming, structure, and patterns follow the repo's conventions
-6. Nothing is left behind, such as debug logs, commented-out code, TODOs, or secrets
+5. Naming, structure, and patterns follow the repo's conventions. Existing helpers and components are reused, not copied with small differences
+6. No new failure is hidden: errors are not swallowed into an empty list, a blank screen, or a success message
+7. Nothing extra was added for a case nobody has met, such as a guard, fallback, setting, or confirm step
+8. Nothing is left behind, such as debug logs, commented-out code, TODOs, or secrets
 
 ## Rules
 
 - Read the surrounding code and usages, not just the diff.
+- If the change alters what a field, function, or value means, find every reader (code, queries, views, reports, scripts) and check each one still works.
 - Search for docs that mention what changed, even if they are not in the diff.
 - Run the project's build, type check, lint, or tests when available. If you cannot, say what was not run.
 - Report only real issues you can point to. Do not pad with nitpicks.

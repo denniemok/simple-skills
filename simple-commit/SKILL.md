@@ -3,7 +3,7 @@ name: simple-commit
 description: Create git commits with a conventional prefix, summary line, and bullet body, splitting a large pile of changes into atomic commits by intent and domain when needed. Use when the user asks to commit or wants a commit message in this format. Never commits unless asked.
 metadata:
   author: denniemok
-  version: "1.1.0"
+  version: "1.2.0"
 license: MIT
 ---
 
@@ -77,8 +77,8 @@ Order commits so each one stands on its own: build and dependencies, then refact
 
 ## Workflow
 
-1. Inspect: `git status`, `git diff`, `git diff --staged`, `git log -5 --oneline` (match the repo's tone).
-2. If something is already staged, commit just that as one commit and skip the splitting.
+1. Inspect: `git status`, `git diff`, `git diff --staged`, `git log -5 --oneline` (match the repo's tone). If a merge, rebase, or cherry-pick is in progress, stop and ask.
+2. If something is already staged, show it and ask whether to commit just that as one commit. Another session or tool sharing the checkout may have staged it.
 3. Group the changes using the rules above.
    - One commit: go ahead.
    - More than one: show the plan first and wait for the user's OK. List each commit's message and files, plus files left out and why:
@@ -92,7 +92,7 @@ Order commits so each one stands on its own: build and dependencies, then refact
      ```
 
      If the user changes the plan, follow their version.
-4. For each commit in order, stage only its files with `git add <paths>`, then run the safety check on the staged files and diff. Look for:
+4. For each commit in order, stage only its files with `git add <paths>`, never `git add -A` or `git add .`. Check `git diff --cached --stat` lists exactly those files, then run the safety check on the staged files and diff. Search with commands that print file names and line numbers, not the matched text, so a secret never lands in the output. Look for:
    - Secrets: `.env` files, keys, tokens, credentials, private keys (`*.pem`), and strings like `sk-`, `AKIA`, `ghp_`, `password=`, or connection strings with a password
    - Unwanted files: logs, `node_modules`, build output (`dist`, `.next`), OS or editor files, database dumps, large binaries, temp files
 
