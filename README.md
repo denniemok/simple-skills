@@ -20,8 +20,7 @@ Each skill is short, concise, and does one job. No long checklists, no over-engi
 | `simple-debug` | Find serious bugs before ship | No |
 | `simple-code-review` | Review quality, security, and maintainability | Yes |
 | `simple-design` | Set up or follow a DESIGN.md and code tokens, with UI craft rules for building screens | No |
-| `simple-refactor` | Minimal refactor, remove redundancy (DRY) | No |
-| `simple-full-refactor` | Whole-repo refactor, plus leftover and unused file cleanup | Yes |
+| `simple-refactor` | Minimal refactor, remove redundancy (DRY). Changed files by default, the whole repo with unused file cleanup when asked | No |
 | `simple-restructure` | Group files into domain folders, no logic changes | Yes |
 | `simple-commit` | Conventional commits, split into atomic commits when needed, with a secrets and junk-file check | No |
 | `simple-text` | Clean up text formatting and punctuation | No |
@@ -43,7 +42,6 @@ Manual only skills set `disable-model-invocation: true`, so the agent never runs
 | `simple-restructure` | Moves many files |
 | `simple-release` | Bumps the version and creates tags |
 | `simple-launch` | Scans the whole repo and the build output |
-| `simple-full-refactor` | Edits the whole repo and deletes unused files |
 | `simple-code-review` | A broad review that overlaps built-in review commands, so you pick the moment |
 
 All other skills load automatically when the task matches. Other skills rely on this: the language skills run `simple-text`. To change a skill, add or remove `disable-model-invocation: true` in its `SKILL.md` frontmatter.
@@ -107,8 +105,7 @@ simple-skills/
 ├── simple-debug/                  # Serious bug hunt
 ├── simple-code-review/            # Code review
 ├── simple-design/                 # Design system and DESIGN.md
-├── simple-refactor/               # Minimal DRY refactor
-├── simple-full-refactor/          # Whole-repo refactor and cleanup
+├── simple-refactor/               # DRY refactor, changed files or whole repo
 ├── simple-restructure/            # Domain-based file layout
 ├── simple-commit/                 # Commit message and git flow
 ├── simple-text/                   # Text formatting cleanup

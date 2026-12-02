@@ -1,9 +1,9 @@
 ---
 name: simple-refactor
-description: Refactor code with minimal changes to remove redundancy (DRY) and improve readability, without changing behavior. Use after finishing a series of modules or a phase, or when the user asks to refactor, clean up, or reduce duplication.
+description: Refactor code with minimal changes to remove redundancy (DRY) and improve readability, without changing behavior. Covers the files just changed by default, or the whole repo with leftover and unused file cleanup when the user asks. Use after finishing a series of modules or a phase, or when the user asks to refactor, clean up, or reduce duplication.
 metadata:
   author: denniemok
-  version: "1.2.0"
+  version: "2.0.0"
 license: MIT
 ---
 
@@ -13,7 +13,8 @@ Clean up code without breaking it. Make it easier to read and maintain, so other
 
 ## Scope
 
-Refactor what the user points at. If nothing is specified, use the files changed in the current work. Do not roam the whole codebase.
+- Default: what the user points at, or the files changed in the current work. Do not roam the whole codebase.
+- Whole repo: only when the user asks for a full, whole-repo, or deep refactor or cleanup. Skip third-party, generated, and build output folders (`node_modules`, `dist`, lock files, and similar). Work module by module, and also look for leftovers and unused files (see "Whole repo only").
 
 ## Workflow
 
@@ -43,6 +44,19 @@ Refactor what the user points at. If nothing is specified, use the files changed
 - Keep comments and move them with the code they describe.
 - Follow the repo's existing naming, style, and file layout.
 
+## Whole repo only
+
+1. Read the tree first and detect the repo's conventions, entry points, and tooling.
+2. Also find leftovers (debug logs, commented-out code, temp or backup files) and files or dependencies that nothing references.
+3. Before changing anything, propose a plan: the code changes in short, plus every file and dependency to delete with the reason. Wait for approval before deleting.
+
+Deleting files:
+
+- Before deleting a file, confirm nothing references it. Search imports, dynamic imports, configs, scripts, HTML, and docs.
+- Never delete entry points, config files, or files the tooling or framework loads by path or convention (routes, migrations, public assets, workflows).
+- Keep files that may be valuable later, even if unused now: docs, notes, examples, templates, fixtures, seed data, migrations, scripts, design assets, and drafts of planned features. When unsure, keep it and list it as "unused, kept".
+- Delete with `git rm` when in a git repo, so it can be restored.
+
 ## Output
 
-A short summary of what changed, plus any risks or areas that need testing.
+A short summary of what changed, plus any risks or areas that need testing. For a whole-repo run, also list the deleted files and dependencies, and the unused files kept and why.
