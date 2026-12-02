@@ -23,7 +23,6 @@ Each skill is short, concise, and does one job. No long checklists, no over-engi
 | `simple-restructure` | Group files into domain folders, no logic changes | Yes |
 | `simple-commit` | Conventional commits, split into atomic commits when needed, with a secrets and junk-file check | No |
 | `simple-text-cleanup` | Clean up text formatting and punctuation | No |
-| `simple-orchestrator` | Multi-agent workflow: plan, dispatch workers, review | Yes |
 | `simple-cloudflare` | Guided Cloudflare setup: DNS, SSL, caching, headers, email anti-spoofing | No |
 | `simple-supabase` | Guided Supabase setup: schema, RLS, keys, auth | No |
 | `simple-launch` | Pre-launch checklist: secrets sweep, metadata, SEO, performance | Yes |
@@ -35,18 +34,17 @@ Each skill is short, concise, and does one job. No long checklists, no over-engi
 
 ### Why some skills are manual only
 
-Manual only skills set `disable-model-invocation: true`, so the agent never runs them on its own. You call them by name, such as `/simple-orchestrator`.
+Manual only skills set `disable-model-invocation: true`, so the agent never runs them on its own. You call them by name, such as `/simple-release`.
 
 | Skill | Why |
 |-------|-----|
-| `simple-orchestrator` | Spawns several agents, so it costs more |
 | `simple-restructure` | Moves many files |
 | `simple-release` | Bumps the version and creates tags |
 | `simple-launch` | Scans the whole repo and the build output |
 | `simple-full-refactor` | Edits the whole repo and deletes unused files |
 | `simple-code-review` | A broad review that overlaps built-in review commands, so you pick the moment |
 
-All other skills load automatically when the task matches. Other skills and agents rely on this: the reviewer runs `simple-check`, and the language skills and `simple-pdf` run `simple-text-cleanup`. To change a skill, add or remove `disable-model-invocation: true` in its `SKILL.md` frontmatter.
+All other skills load automatically when the task matches. Other skills rely on this: the language skills and `simple-pdf` run `simple-text-cleanup`. To change a skill, add or remove `disable-model-invocation: true` in its `SKILL.md` frontmatter.
 
 ### No AI attribution
 
@@ -93,26 +91,7 @@ cp -r simple-skills/simple-check ~/.claude/skills/
 
 Each skill is a folder containing a `SKILL.md`, so copy the whole folder.
 
-### 3. Install subagents (simple-orchestrator only)
-
-Installing the skill does not install its subagents. To use the orchestrator's multi-agent workflow, install the subagents yourself: copy the agent files to your agent's agents directory.
-
-| Agent | Files to copy | Global | Project only |
-|-------|---------------|--------|--------------|
-| Claude Code | `simple-orchestrator/agents/*.md` | `~/.claude/agents/` | `.claude/agents/` |
-| Cursor | `simple-orchestrator/agents/*.md` | `~/.cursor/agents/` | `.cursor/agents/` |
-| Codex | `simple-orchestrator/agents/codex/*.toml` | `~/.codex/agents/` | `.codex/agents/` |
-
-Without them the orchestrator cannot spawn its explorer, worker, and reviewer, and will ask you to install them first. The agent files use your current model. Set a model per agent in its frontmatter (Claude Code, Cursor) or with `model` in the TOML (Codex) if you want.
-
-Codex limits how many subagents run at once. To allow parallel workers, set it in `.codex/config.toml`:
-
-```toml
-[agents]
-max_concurrent_threads_per_session = 4
-```
-
-### 4. Use
+### 3. Use
 
 - Manual skills: type the skill name as a command, such as `/simple-check`
 - Auto skills: the agent picks them up when the task matches
@@ -130,10 +109,6 @@ simple-skills/
 ├── simple-restructure/            # Domain-based file layout
 ├── simple-commit/                 # Commit message and git flow
 ├── simple-text-cleanup/           # Text formatting cleanup
-├── simple-orchestrator/           # Multi-agent workflow
-│   ├── SKILL.md
-│   └── agents/                    # Explorer, worker, and reviewer subagents
-│       └── codex/                 # Same subagents as .toml for Codex
 ├── simple-cloudflare/             # Cloudflare setup guide
 ├── simple-supabase/               # Supabase setup guide
 ├── simple-launch/                 # Pre-launch checklist
