@@ -3,7 +3,7 @@ name: simple-pdf-export
 description: Turn something into a small, clean PDF, such as an HTML deck or page, a Markdown file, images, or an oversized PDF, and compress it without hurting images, logos or text. Use when the user asks to export, print, save or convert to PDF, to make a PDF smaller, or mentions simple-pdf-export. To write the document itself, draft it first, then use this skill for the export.
 metadata:
   author: denniemok
-  version: "1.0.0"
+  version: "1.0.1"
 license: MIT
 ---
 
@@ -66,4 +66,4 @@ python -I <skill-dir>/scripts/inspect.py diff <reference.pdf> <new.pdf> [<png-di
 
 ## Where to put it
 
-Next to the source, same base name, `.pdf` (for example `docs/x.html` → `docs/x.pdf`), unless the user says otherwise. Send it with SendUserFile when that tool exists. Don't commit it unless asked.
+Next to the source, same base name, `.pdf` (for example `docs/x.html` → `docs/x.pdf`), unless the user says otherwise. The print copy, test renders and diff PNGs go in a temp folder, never next to the source. Send it with SendUserFile when that tool exists. Don't commit it unless asked.

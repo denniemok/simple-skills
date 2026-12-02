@@ -9,7 +9,7 @@ description: >-
   spoken Cantonese.
 metadata:
   author: denniemok
-  version: "1.1.1"
+  version: "1.2.0"
 license: MIT
 ---
 
@@ -133,6 +133,7 @@ Over-formal habits:
 
 - Exact numbers, timings, values, exceptions, and consequences (`50MB`、`3 次`、`30 天`)
 - Exact labels users see elsewhere (**設定**、**通知**、**訂閱**)
+- Code, commands, file names, and the technical terms readers already use in English (`API`、`login`、`.env`). Do not force a translation nobody says
 - Natural connectors that carry the logic: 如果…就…、…後才…、也、都
 - Active voice and parallel structure in lists
 - Cross-references that help navigation
@@ -147,7 +148,7 @@ Use `8 - 10` for numeric ranges.
 4. Diagnose: robotic function words, telegram style, `的` pile-ups, weak verbs, AI patterns, non-HK wording, or too slangy.
 5. Rewrite: same meaning, plain everyday words, Hong Kong wording, clearer order.
 6. Read it back as a Hong Konger. If it sounds like a circular, a translation, or a list of notes, loosen it: add back a connector, swap 此 for 這, join two choppy lines.
-7. Run a light `simple-text` pass. Do not over-apply: keep good sentences, do not split clear short lines, do not make UI copy sound like a command, do not remove `→` in step flows. Meaning and voice first, punctuation second.
+7. Run a light `simple-text` pass. Do not over-apply: keep good sentences, do not split clear short lines, do not make UI copy sound like a command. Meaning and voice first, punctuation second.
 8. Verify: facts intact, variables (`{name}`, `{time}`), HTML tags, and links unbroken.
 
 ## Before / after

@@ -4,7 +4,7 @@ description: Review code for security, accessibility, code quality, and performa
 disable-model-invocation: true
 metadata:
   author: denniemok
-  version: "1.1.0"
+  version: "1.1.1"
 license: MIT
 ---
 
@@ -67,7 +67,7 @@ Goal: keep the code maintainable and consistent.
 - Magic numbers and strings without named constants
 - Poor naming: vague names (`data`, `temp`), misleading names, booleans without `is`/`has`/`can`/`should`
 - Missing error handling, or errors swallowed so the screen shows an empty or success state
-- Boolean parameters that switch behavior, prefer two functions or components
+- Boolean parameters that turn a function into a different job, prefer two functions or components. Options that tune one job are fine
 - `console.log` or debug leftovers in production code
 - Code written for future needs with no present use (YAGNI)
 - Overengineering: guards, waits, fallbacks, settings, limits, or confirm steps for a case nobody has met. Worst when a wrong pre-check hides or blocks a working feature. Say what still guards if it goes. Keep checks that protect people or data, such as permissions and delete guards

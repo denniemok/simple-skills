@@ -8,7 +8,7 @@ description: >-
   it stiff or over-concise.
 metadata:
   author: denniemok
-  version: "1.0.1"
+  version: "1.1.0"
 license: MIT
 ---
 
@@ -80,6 +80,7 @@ Reuse exact labels from the project's existing copy, and bold UI terms users see
 
 - Match nearby product terms, do not invent looser translations
 - Do not paraphrase fixed feature names
+- Keep code, commands, file names, and tech terms people say in English as they are, such as `login`、`app`、`Wi-Fi`
 - Keep amounts, limits, and consequences, do not soften rules to sound friendly
 
 ## Structure
@@ -100,7 +101,7 @@ Use `**bold**` for actions, numbers, and UI labels, and `→` for step flows.
 3. Replace 書面語 with spoken phrasing. Expand if the draft is too clipped.
 4. Cut brochure hype, not conversational glue.
 5. Read aloud. If it sounds like notes or a slogan, add a connector or particle.
-6. Run a light `simple-text` pass: remove `；` and connector dashes, fix ranges as `8 - 10`, fold interrupting brackets into the sentence. Do not strip particles or reassurance, do not collapse connectors into notes, do not remove `→` in step flows, do not flatten natural `！`. Spoken flow first, punctuation second.
+6. Run a light `simple-text` pass: remove `；` and connector dashes, fix ranges as `8 - 10`, fold interrupting brackets into the sentence. Do not strip particles, reassurance, or bold on UI labels, do not collapse connectors into notes, do not flatten natural `！`. Spoken flow first, punctuation second.
 7. Bold UI labels and key numbers. Run the project build or lint if source files changed.
 
 ## Examples
@@ -129,24 +130,6 @@ After:           免費、唔使註冊，功能樣樣齊，一打開就用得。
 Before (書面語): 若匯入失敗導致資料不完整，系統將自動還原至上一個版本。
 Too stiff:       匯入失敗，還原上版本。
 After:           如果匯入失敗，搞到資料唔齊，系統會自動退返去上一個版本。
-```
-
-## Quality bar
-
-Each line should sound like natural speech to a Hong Kong reader, not marketing and not a memo.
-
-```text
-Good:
-新增項目、設定提醒，**每日完成 3 件事**就好！
-你可以喺**設定**入面撳**通知**，開關提醒。
-
-Too stiff:
-於設定內點擊通知以切換提醒。
-未儲存變更須先保存。
-
-Too AI:
-充滿效率嘅智能管理體驗，隨時隨地輕鬆上手！
-我哋致力為您提供優質服務體驗。
 ```
 
 ## Checklist

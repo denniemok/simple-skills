@@ -3,7 +3,7 @@ name: simple-text
 description: Clean up text punctuation and readability, such as semicolons, long dashes, ranges, brackets, overloaded sentences, and ellipsis. Use when the user asks to clean up or tidy text, or as the final pass of simple-chinese and simple-cantonese.
 metadata:
   author: denniemok
-  version: "1.1.0"
+  version: "1.2.0"
 license: MIT
 ---
 
@@ -28,7 +28,7 @@ Clean the given text with the rules below. Keep the meaning, tone, and wording a
 - Replace the ellipsis character … with three dots ...
 - Do not use the middle dot character ·
 - Replace curly quotes with straight quotes in English text
-- Replace arrows like → in prose with words, keep them only in diagrams or code
+- Replace arrows like → in prose with words, keep them only in diagrams, code, and step flows such as menu paths
 - Remove decorative emojis in headings and bullets, keep them only when the source clearly uses them on purpose
 - Remove excessive bold and italics, keep them only for real emphasis
 - Remove invisible characters such as zero-width spaces and non-breaking spaces, and collapse double spaces

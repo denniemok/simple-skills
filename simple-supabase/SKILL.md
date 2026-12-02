@@ -3,7 +3,7 @@ name: simple-supabase
 description: Guide the user through a secure Supabase setup, including project, schema, row level security, keys, auth, and environment variables. Use when the user asks to set up, audit, or secure Supabase, or asks about RLS or key exposure. Not for ordinary queries in app code.
 metadata:
   author: denniemok
-  version: "1.4.0"
+  version: "1.5.0"
 license: MIT
 ---
 
@@ -59,7 +59,7 @@ Which key does the work depends on the architecture:
 - Add checks and constraints (`not null`, `check (... in (...))`), and indexes on columns you filter or sort by.
 - Use `timestamptz` for times, and `jsonb` for flexible state.
 - Once the project holds real data, change the schema through migrations (`supabase migration new`). Never edit one that has been applied, add a new one. Regenerate the TypeScript types (`supabase gen types`) after each.
-- Wrap the per-table safety steps (enable RLS, revoke, grants) in one helper function and call it for every new table, so no table is missed.
+- Wrap the per-table safety steps (enable RLS, then the revokes and grants of section 5 for who talks to the table) in one helper function and call it for every new table, so no table is missed.
 
 ## 5. Row level security
 
@@ -159,7 +159,15 @@ For roles (admin, editor, and so on), keep them in a roles table keyed by `user_
 - Handle errors from every query, and do not log secrets.
 - Select only the columns the screen needs, for example `.select('id, title, status')` instead of `.select('*')`. Skip large `jsonb` or text columns in list views and fetch them when a single row opens, so payloads stay small.
 
-## 9. Verify
+## 9. Before real data
+
+- Turn on MFA for every account that can open the dashboard, and keep the org members few.
+- Under Database settings, enforce SSL, and use Network Restrictions to allow direct database connections only from your servers' and office IPs. This needs hosts with fixed outbound IPs, so serverless hosts may have to skip it.
+- Backups: the daily backups cover the database only, not Storage files, and keep only a few days, depending on the plan. Point-in-time recovery is a paid add-on. Keep your own copy outside Supabase, and test one restore into a scratch project with the same region and Postgres major version before the data matters.
+- Connections: the pooler has a client limit per compute size. Add up what the server, workers, and scripts hold, and leave room for a deploy, when old and new processes overlap.
+- Small computes have a disk IO budget that bursts and then drains. Run heavy jobs (imports, backfills, backups) off-hours, and watch Observability. Find slow queries in Query Performance before adding indexes.
+
+## 10. Verify
 
 - After running the schema, open Advisors, Security Advisor in the dashboard, and click Rerun linter. Fix every error, and fix or knowingly accept each warning. Common ones:
   - `rls_auto_enable` callable by `anon` or `authenticated`: revoke its execute (section 2).
@@ -203,7 +211,7 @@ For roles (admin, editor, and so on), keep them in a roles table keyed by `user_
 - Serverless hosts (Vercel, Next.js) that connect to Postgres directly should use the pooled connection string, or connections run out.
 - To store a profile per user, use a trigger on `auth.users` that inserts into a `public` table. This is a fair use of `security definer`, with a fixed `search_path`.
 - Realtime and Storage have their own access rules. Add policies, and use private channels and buckets for private data.
-- Keep dev and prod as separate projects, change the schema only through the schema file, and take your own backups of data that matters.
+- Keep dev and prod as separate projects, and change the schema only through the schema file or migrations.
 
 ## Checklist
 
@@ -217,5 +225,6 @@ For roles (admin, editor, and so on), keep them in a roles table keyed by `user_
 - Secret key server only, publishable key in the client
 - `.env.example` complete, real env files ignored by git
 - Auth URLs, sign-up setting, and server-side token checks set
+- MFA, SSL enforcement, and network restrictions on, and one restore tested
 - Security Advisor clean, or only knowingly accepted warnings left
 - Verification steps pass

@@ -4,7 +4,7 @@ description: Pre-launch checklist for a website or web app, covering metadata, S
 disable-model-invocation: true
 metadata:
   author: denniemok
-  version: "1.1.0"
+  version: "1.1.1"
 license: MIT
 ---
 
@@ -35,7 +35,7 @@ Also check for:
 - Secrets in the README, docs, screenshots, CI config, and Docker files
 
 If you find one:
-- Never print the full value. Show the file, line, and type, with the value masked.
+- Show the file, line, and type of key, never the value.
 - Tell the user to rotate the key first, then remove it. Removing it from the code alone does not make it safe.
 - After rotating, update every deployment that used it.
 

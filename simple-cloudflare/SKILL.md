@@ -3,7 +3,7 @@ name: simple-cloudflare
 description: Guide the user through a Cloudflare setup for a domain, including DNS, SSL, HSTS, caching, security headers, and email anti-spoofing (SPF, DKIM, DMARC). Use when the user asks to set up, audit, or troubleshoot Cloudflare settings. Not for general coding questions that only mention Cloudflare.
 metadata:
   author: denniemok
-  version: "1.0.0"
+  version: "1.1.0"
 license: MIT
 ---
 
@@ -19,6 +19,7 @@ Read the repo first (README, deploy config, `.env.example`, headers files), then
 - Where each host is served: Cloudflare Pages or Workers, or an origin like Vercel, Render, or DigitalOcean
 - Whether it uses WebSockets, embeds, third-party scripts, or forms that need bot protection
 - Whether the domain sends email, receives email, or neither, and which provider
+- Any request that runs long or uploads a lot. Proxied requests fail with a 524 after about 100 seconds, and bodies are capped at 100 MB on Free and Pro. Move long work to a background job the app polls, or serve that host DNS only
 
 Then walk through the sections below in order. Skip what does not apply.
 
@@ -53,7 +54,7 @@ HSTS:
 ## 4. Security
 
 - Security, Bot Fight Mode: On. If real users report problems, check Security, Events before loosening app limits.
-- Read the client IP from `CF-Connecting-IP` on the origin, and do not parse `X-Forwarded-For` by hand.
+- Read the client IP from `CF-Connecting-IP` on the origin, and do not parse `X-Forwarded-For` by hand. After a deploy, log the first few callers and check they are real user IPs, not Cloudflare's. A rate limit or lockout keyed on an edge IP would block everyone at once.
 - Optional: use Turnstile on public forms. Create a widget with the real hostnames. The site key goes in the frontend build, the secret key goes only on the server, never in Cloudflare or the repo.
 
 ## 5. Cache Rules
@@ -150,6 +151,8 @@ Expect:
 - If the static file stays `DYNAMIC`, a bypass rule is overriding the cache rule, so check that Rule 3 excludes the static paths
 - No `X-Origin-Verify` in any response
 - One SPF record, a DMARC record, and DKIM passing on a real test email (check the message headers for `spf=pass dkim=pass dmarc=pass`)
+
+A 52x error comes from the origin, not Cloudflare: 520 means the origin sent an empty or broken response (often a crash or restart), 521 refused the connection, 522 timed out connecting, and 524 accepted but answered too slowly. Check the origin's logs first.
 
 ## Checklist
 
