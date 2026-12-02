@@ -3,7 +3,7 @@ name: simple-refactor
 description: Refactor code with minimal changes to remove redundancy (DRY) and improve readability, without changing behavior. Covers the files just changed by default, or the whole repo with leftover and unused file cleanup when the user asks. Use after finishing a series of modules or a phase, or when the user asks to refactor, clean up, or reduce duplication.
 metadata:
   author: denniemok
-  version: "2.0.0"
+  version: "2.1.0"
 license: MIT
 ---
 
@@ -22,6 +22,8 @@ Clean up code without breaking it. Make it easier to read and maintain, so other
    - Repeated logic, data, or patterns
    - Near-copies: two components or helpers that do the same job in slightly different ways
    - Dead code, unused imports, and unreachable branches
+   - Wrappers, adapters, or pass-through functions with one caller that only forward
+   - State kept wider than it needs to be, or a copy kept in sync that could be derived
    - Long functions or files doing more than one job
    - Deep nesting that early returns would flatten
    - Magic numbers and strings that need a named constant
