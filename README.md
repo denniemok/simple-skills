@@ -7,6 +7,8 @@ Each skill is short, concise, and does one job. No long checklists, no over-engi
 ## Vision
 
 - Essential only: provide the skills people actually need, nothing more.
+- General purpose: a common library for all kinds of tasks and projects, mainly software engineering. Every skill works as is in any repo, with no company or project-specific content.
+- Variants live in the project: if a repo needs a different flavour, copy the skill into that repo's skills folder (such as `.claude/skills/`) and change it there. Give it a new name so it does not clash with the global one.
 - Simple over complete: a skill can run to thousands of lines, but that defeats the purpose. Short instructions are easier to read, maintain, and follow.
 - Minimal formatting: plain headings, short lists, and small tables. Bold and decoration only when they help the agent get a better result. This keeps every skill easy to read for humans, and clear structure is what the agent relies on anyway.
 
