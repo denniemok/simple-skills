@@ -3,7 +3,7 @@ name: simple-check
 description: Pre-ship review of the change just made, ending with a ship verdict. Use after finishing a feature or fix, or when the user asks to check, verify, or sanity-check changes. Reports only.
 metadata:
   author: denniemok
-  version: "1.2.0"
+  version: "1.3.0"
 license: MIT
 ---
 
@@ -26,6 +26,8 @@ Evaluate the change that was just made, not the whole codebase. Scope is the cur
 
 - Read the surrounding code and usages, not just the diff.
 - If the change alters what a field, function, or value means, find every reader (code, queries, views, reports, scripts) and check each one still works.
+- For a change to behavior or risky code, name the one fact it is safe because of, such as "this only clears entries nothing reads", and check it by running real code, a test, or a short script. Reasoning, "it compiles", or a self-report does not count. If you could not run it, mark it unproven.
+- A new or changed test must fail when the behavior breaks and keep passing when only the internals change. Flag tests that only check mocks or private helpers.
 - Search for docs that mention what changed, even if they are not in the diff.
 - Run the project's build, type check, lint, or tests when available. If you cannot, say what was not run.
 - Report only real issues you can point to. Do not pad with nitpicks.
