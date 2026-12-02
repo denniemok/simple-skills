@@ -30,6 +30,7 @@ Each skill is short, concise, and does one job. No long checklists, no over-engi
 | `simple-launch` | Pre-launch checklist: secrets sweep, metadata, SEO, performance | Yes |
 | `simple-release` | Version bump, changelog, and git tag | Yes |
 | `simple-readme` | Write or update a developer-focused README | No |
+| `simple-pdf-export` | Export HTML, Markdown, images, or an oversized PDF to a small, clean PDF | No |
 | `simple-chinese` | Natural, concise written Chinese with Hong Kong wording for docs and UI copy | No |
 | `simple-cantonese` | Natural Hong Kong spoken Cantonese copy | No |
 
@@ -55,6 +56,7 @@ All other skills load automatically when the task matches. Other skills rely on 
 
 - An agent that supports the `SKILL.md` format: **Claude Code**, **Cursor**, or **Codex**
 - **Node.js 18+**, only for the `npx` install
+- For `simple-pdf-export` only: Node with `playwright`, and Python with `pymupdf` and `Pillow`
 
 ## Quick Setup
 
@@ -117,6 +119,9 @@ simple-skills/
 ├── simple-readme/                 # README writer
 │   ├── SKILL.md
 │   └── template.md                # README skeleton
+├── simple-pdf-export/             # PDF export and compression
+│   ├── SKILL.md
+│   └── scripts/                   # Render, inspect, clean, and diff helpers
 ├── simple-chinese/                # Written Chinese
 ├── simple-cantonese/              # Spoken Cantonese
 ├── LICENSE
