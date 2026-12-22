@@ -4,11 +4,11 @@ description: >-
   Write or polish Traditional Chinese copy in natural Hong Kong spoken Cantonese,
   verbal, warm, and local. Use when the user asks for colloquial, 口語, 廣東話,
   地道, natural, or conversational tone, or when editing tutorials, onboarding,
-  tips, about copy, or user-facing help. Also use to de-AI copy without making
+  tips, about copy, or first-run help. Also use to de-AI copy without making
   it stiff or over-concise.
 metadata:
   author: denniemok
-  version: "1.1.0"
+  version: "1.1.1"
 license: MIT
 ---
 
@@ -101,7 +101,7 @@ Use `**bold**` for actions, numbers, and UI labels, and `→` for step flows.
 3. Replace 書面語 with spoken phrasing. Expand if the draft is too clipped.
 4. Cut brochure hype, not conversational glue.
 5. Read aloud. If it sounds like notes or a slogan, add a connector or particle.
-6. Run a light `simple-text` pass: remove `；` and connector dashes, fix ranges as `8 - 10`, fold interrupting brackets into the sentence. Do not strip particles, reassurance, or bold on UI labels, do not collapse connectors into notes, do not flatten natural `！`. Spoken flow first, punctuation second.
+6. Run a light `simple-text` pass: remove `；` and connector dashes, fix ranges as `8 - 10`, fold interrupting brackets into the sentence. Do not strip particles, reassurance, or bold on actions, numbers and UI labels, do not collapse connectors into notes, do not flatten natural `！`. Spoken flow first, punctuation second.
 7. Bold UI labels and key numbers. Run the project build or lint if source files changed.
 
 ## Examples

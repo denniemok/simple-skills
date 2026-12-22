@@ -3,7 +3,7 @@ name: simple-pdf-export
 description: Turn something into a small, clean PDF, such as an HTML deck or page, a Markdown file, images, or an oversized PDF, and compress it without hurting images, logos or text. Use when the user asks to export, print, save or convert to PDF, to make a PDF smaller, or mentions simple-pdf-export. To write the document itself, draft it first, then use this skill for the export.
 metadata:
   author: denniemok
-  version: "1.0.1"
+  version: "1.0.2"
 license: MIT
 ---
 
@@ -23,7 +23,7 @@ Target: text stays vector and selectable, images look the same at 100 % and when
 
 - `scripts/render.cjs`: HTML to PDF with Playwright. Reports broken images. Uses the page size from `@page` (`preferCSSPageSize`), or `--width` / `--height`
 - `scripts/inspect.py`: lists images (size, dpi on the page, bytes, filter, has alpha), saves a cleaned copy, and diffs two PDFs page by page
-- `<skill-dir>` is the folder this skill is installed in, such as `~/.claude/skills/simple-pdf-export`. Needs Node with `playwright` (the project's `node_modules`, or `npx playwright install chromium`) and Python with `pymupdf` and `Pillow`. Run Python with `-I`
+- `<skill-dir>` is the folder this skill is installed in, such as `~/.claude/skills/simple-pdf-export`. Needs Node with `playwright` (the project's `node_modules`, or `npx playwright install chromium`) and Python with `pymupdf` and `Pillow`. Run Python with `-I`, or the script's own name shadows the standard `inspect` module and it crashes
 
 ```bash
 node <skill-dir>/scripts/render.cjs <in.html> <out.pdf> [--width 1200px --height 675px]
@@ -55,7 +55,6 @@ python -I <skill-dir>/scripts/inspect.py diff <reference.pdf> <new.pdf> [<png-di
 - Don't JPEG anything with transparency or sharp edges (logos, art on transparent background, charts, screenshots of text)
 - Don't downscale below about 200 dpi at drawn size, and don't go under JPEG q85 for photos
 - Don't edit the user's source HTML or assets. Copy the page and its assets into a temp folder and change the copy
-- Don't use an inline heredoc for a script with backslashes or regex. Write the file
 
 ## Verify before you hand it over
 
