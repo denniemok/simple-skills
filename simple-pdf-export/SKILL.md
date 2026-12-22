@@ -3,7 +3,7 @@ name: simple-pdf-export
 description: Turn something into a small, clean PDF, such as an HTML deck or page, a Markdown file, images, or an oversized PDF, and compress it without hurting images, logos or text. Use when the user asks to export, print, save or convert to PDF, to make a PDF smaller, or mentions simple-pdf-export. To write the document itself, draft it first, then use this skill for the export.
 metadata:
   author: denniemok
-  version: "1.0.2"
+  version: "1.0.3"
 license: MIT
 ---
 
@@ -22,7 +22,7 @@ Target: text stays vector and selectable, images look the same at 100 % and when
 ## Tools
 
 - `scripts/render.cjs`: HTML to PDF with Playwright. Reports broken images. Uses the page size from `@page` (`preferCSSPageSize`), or `--width` / `--height`
-- `scripts/inspect.py`: lists images (size, dpi on the page, bytes, filter, has alpha), saves a cleaned copy, and diffs two PDFs page by page
+- `scripts/inspect.py`: lists images (size, lowest dpi where drawn, bytes, filter, has alpha), saves a cleaned copy, and diffs two PDFs page by page
 - `<skill-dir>` is the folder this skill is installed in, such as `~/.claude/skills/simple-pdf-export`. Needs Node with `playwright` (the project's `node_modules`, or `npx playwright install chromium`) and Python with `pymupdf` and `Pillow`. Run Python with `-I`, or the script's own name shadows the standard `inspect` module and it crashes
 
 ```bash
@@ -65,4 +65,4 @@ python -I <skill-dir>/scripts/inspect.py diff <reference.pdf> <new.pdf> [<png-di
 
 ## Where to put it
 
-Next to the source, same base name, `.pdf` (for example `docs/x.html` → `docs/x.pdf`), unless the user says otherwise. The print copy, test renders and diff PNGs go in a temp folder, never next to the source. Send it with SendUserFile when that tool exists. Don't commit it unless asked.
+Next to the source, same base name, `.pdf` (for example `docs/x.html` → `docs/x.pdf`), unless the user says otherwise. For an existing PDF, save as `<name>-compressed.pdf`, never over the original. The print copy, test renders and diff PNGs go in a temp folder, never next to the source. Send it with SendUserFile when that tool exists. Don't commit it unless asked.

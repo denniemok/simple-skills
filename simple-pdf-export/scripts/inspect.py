@@ -1,6 +1,6 @@
 """Inspect, clean and diff PDFs (pymupdf + Pillow). Run with python -I.
 
-  inspect.py list  <file.pdf>                       images: page, px size, dpi on page, bytes, filter, alpha
+  inspect.py list  <file.pdf>                       images: first page, px size, lowest dpi, bytes, filter, alpha
   inspect.py clean <in.pdf> <out.pdf>               garbage=4, deflate, clean (lossless)
   inspect.py diff  <ref.pdf> <new.pdf> [png-dir]    per-page mean / max pixel difference at 144 dpi
 """
@@ -18,18 +18,18 @@ def size(path):
 def list_images(path):
     doc = pymupdf.open(path)
     print(f"{path}: {len(doc)} pages, {size(path)}")
-    seen, total = set(), 0
+    images, total = {}, 0
     for pno, page in enumerate(doc, 1):
         for im in page.get_images(full=True):
-            xref, smask, w, h, filt = im[0], im[1], im[2], im[3], im[8]
-            if xref in seen:
-                continue
-            seen.add(xref)
-            n = len(doc.xref_stream_raw(xref) or b"") + (len(doc.xref_stream_raw(smask) or b"") if smask else 0)
-            total += n
-            rects = page.get_image_rects(xref)
-            dpi = round(w / (rects[0].width / 72)) if rects and rects[0].width else 0
-            print(f"  p{pno} xref {xref}: {w}x{h}px, {dpi} dpi, {n / 1e3:.0f} KB, {filt}, alpha={'yes' if smask else 'no'}")
+            first_page, _, widest = images.get(im[0], (pno, im, 0))
+            widest = max([widest] + [r.width for r in page.get_image_rects(im[0])])
+            images[im[0]] = (first_page, im, widest)
+    for xref, (pno, im, widest) in images.items():
+        smask, w, h, filt = im[1], im[2], im[3], im[8]
+        n = len(doc.xref_stream_raw(xref) or b"") + (len(doc.xref_stream_raw(smask) or b"") if smask else 0)
+        total += n
+        dpi = round(w / (widest / 72)) if widest else 0
+        print(f"  p{pno} xref {xref}: {w}x{h}px, {dpi} dpi, {n / 1e3:.0f} KB, {filt}, alpha={'yes' if smask else 'no'}")
     print(f"  images total {total / 1e6:.2f} MB")
 
 
@@ -47,6 +47,8 @@ def render(page):
 def diff(ref, new, png_dir=None):
     a, b = pymupdf.open(ref), pymupdf.open(new)
     print(f"pages {len(a)} vs {len(b)}")
+    if png_dir:
+        os.makedirs(png_dir, exist_ok=True)
     for i in range(min(len(a), len(b))):
         ia, ib = render(a[i]), render(b[i])
         if ia.size != ib.size:
