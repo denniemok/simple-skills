@@ -4,7 +4,7 @@ description: Review code for security, accessibility, code quality, and performa
 disable-model-invocation: true
 metadata:
   author: denniemok
-  version: "1.1.1"
+  version: "1.2.0"
 license: MIT
 ---
 
@@ -18,14 +18,12 @@ Review what the user points at. If nothing is specified, review the current diff
 
 ## Modules
 
-Ask which to run, unless the user already said:
+Run the ones the user named. Otherwise run every module that applies to the code, and say which you skipped:
 
 - Security
 - Accessibility
 - Code Quality
 - Performance
-
-If the user has no preference, run all four.
 
 ## 1. Security
 

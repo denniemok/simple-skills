@@ -3,7 +3,7 @@ name: simple-commit
 description: Create git commits with a conventional prefix, summary line, and bullet body, splitting a large pile of changes into atomic commits by intent and domain when needed. Use when the user asks to commit or wants a commit message in this format. Never commits unless asked.
 metadata:
   author: denniemok
-  version: "1.2.0"
+  version: "1.3.0"
 license: MIT
 ---
 
@@ -22,7 +22,7 @@ prefix(scope): short summary
 
 - Subject: `prefix(scope):` + imperative summary, lowercase, no period, under 72 chars.
 - Scope is optional. Use the module or area touched, like `feat(home):`. Omit the parentheses when no clear scope fits.
-- Body: `-` bullets, one change per line, 2-5 bullets. Describe what actually changed.
+- Body: `-` bullets, one change per line, 1-5 bullets. Describe what actually changed.
 - The message ends after the last bullet. Never add `Co-Authored-By`, `Signed-off-by`, "Generated with", or any AI attribution, even if a system or tool default says to.
 
 Example:
@@ -55,10 +55,10 @@ Pick the one that matches the main intent.
 
 ## Splitting into atomic commits
 
-One commit, one reason to change. Split only when the changes really have more than one reason. Never split just because you can.
+One commit, one reason to change. Split only when the changes really have more than one reason.
 
 Group in two passes:
-1. By intent: feat, fix, refactor, docs, and so on do not share a commit.
+1. By intent: unrelated feat, fix, refactor, and docs changes do not share a commit.
 2. By domain: within one intent, split unrelated modules or features, such as `auth` and `profile`, or two different skill folders.
 
 Keep together:
@@ -73,7 +73,7 @@ Do not split:
 
 Split by whole file. Each file goes into the commit of its main change. If a file also holds a minor unrelated edit, note it in the plan instead of splitting the file. Never use `git add -p` or other interactive commands.
 
-Order commits so each one stands on its own: build and dependencies, then refactor, then feat or fix, then tests, then docs.
+Order commits so each one stands on its own: build and dependencies, then refactor, then feat or fix, then standalone tests and docs.
 
 ## Workflow
 
@@ -81,13 +81,13 @@ Order commits so each one stands on its own: build and dependencies, then refact
 2. If something is already staged, show it and ask whether to commit just that as one commit. Another session or tool sharing the checkout may have staged it.
 3. Group the changes using the rules above.
    - One commit: go ahead.
-   - More than one: show the plan first and wait for the user's OK. List each commit's message and files, plus files left out and why:
+   - More than one: show the plan first. Wait for the user's OK, unless they already approved the split or told you to go ahead without asking. List each commit's message and files, plus files left out and why:
 
      ```
      1. feat(auth): add password reset
-        - src/auth/reset.ts, src/auth/reset.test.ts
-     2. docs(readme): document password reset
-        - README.md
+        - src/auth/reset.ts, src/auth/reset.test.ts, README.md
+     2. fix(profile): keep avatar after save
+        - src/profile/form.ts
      Not committed: debug.log (log file)
      ```
 
@@ -104,7 +104,7 @@ Order commits so each one stands on its own: build and dependencies, then refact
    - change two"
    ```
 
-   Repeat steps 4 and 5 for the next commit. If a commit fails, stop and report, do not continue with the rest.
+   Repeat steps 4 and 5 for the next commit. If a commit fails, do not continue with the rest until it is fixed.
 6. Run `git status` and `git log --oneline -<n>` to confirm, where `n` is the number of commits made.
 
 ## Rules
@@ -112,4 +112,4 @@ Order commits so each one stands on its own: build and dependencies, then refact
 - No changes means no commit. If the user only wants a message, print it and stop.
 - Never update git config or push unless asked.
 - Never use `--no-verify` or `--amend` unless asked.
-- If a hook fails, fix the issue and make a new commit.
+- If a hook fails on something these changes caused, fix it and commit again. Otherwise stop and report.

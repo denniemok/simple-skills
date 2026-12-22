@@ -1,9 +1,9 @@
 ---
 name: simple-check
-description: Pre-ship review of the change just made, ending with a ship verdict. Use after finishing a feature or fix, or when the user asks to check, verify, or sanity-check changes. Reports only.
+description: Pre-ship review of the change just made, ending with a ship verdict. Use after finishing a feature or fix, or when the user asks to check, verify, or sanity-check changes.
 metadata:
   author: denniemok
-  version: "1.3.0"
+  version: "1.4.0"
 license: MIT
 ---
 
@@ -31,7 +31,7 @@ Evaluate the change that was just made, not the whole codebase. Scope is the cur
 - Search for docs that mention what changed, even if they are not in the diff.
 - Run the project's build, type check, lint, or tests when available. If you cannot, say what was not run.
 - Report only real issues you can point to. Do not pad with nitpicks.
-- Report only. Do not change code unless the user asks.
+- When the user asks for a check, only report, and change nothing. When you run the check on your own work, fix the gaps in that work and say what you fixed. List anything outside it as a finding.
 
 ## Output
 

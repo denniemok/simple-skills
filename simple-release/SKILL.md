@@ -4,7 +4,7 @@ description: Cut a release with a semantic version bump, a changelog from commit
 disable-model-invocation: true
 metadata:
   author: denniemok
-  version: "1.0.0"
+  version: "1.1.0"
 license: MIT
 ---
 
@@ -15,14 +15,14 @@ Prepare a release from the commit history. Propose first, then apply only after 
 ## Workflow
 
 1. Check state: clean working tree, on the release branch, up to date. Stop and say so if not.
-2. Find the last tag (`git describe --tags --abbrev=0`) and read the commits since it (`git log <tag>..HEAD --oneline`). With no tag, use the full history.
+2. Find the last tag (`git describe --tags --abbrev=0`) and read the commits since it (`git log <tag>..HEAD --oneline`). With no tag, use the full history. If there are no commits since the tag, stop and say so.
 3. Pick the bump from the commits:
    - Breaking change (`!` after the prefix, or `BREAKING CHANGE`): major
    - Any `feat`: minor
    - Only `fix`, `perf`, and others: patch
    - Before 1.0.0, breaking changes bump minor
 4. Show the proposed version and changelog entry, and wait for confirmation.
-5. Apply: update the version file (`package.json`, `pyproject.toml`, or the one the project uses), add the entry to `CHANGELOG.md`, and commit as `chore(release): vX.Y.Z`.
+5. Apply: run the project's tests and build, and stop if they fail. Update every file that holds the version (`package.json`, `pyproject.toml`, the lockfile, or the ones the project uses), add the entry to `CHANGELOG.md`, and commit as `chore(release): vX.Y.Z`.
 6. Tag the commit `vX.Y.Z`.
 7. Report the version, the tag, and the next command to push. Push only when the user asks.
 

@@ -6,7 +6,7 @@ description: >-
   or refresh a README, or mentions simple-readme.
 metadata:
   author: denniemok
-  version: "1.0.0"
+  version: "1.1.0"
 license: MIT
 ---
 
@@ -40,7 +40,7 @@ See [template.md](template.md) for the skeleton.
    | Entry files, `src/` layout | Structure tree |
    | Existing README | Unique content worth keeping |
 
-3. Optional sections. Ask the user which to include when several could apply, such as Scripts, Deployment, Security, Logging, Integration, Routes. Skip the question if the request already says. Include these without asking when the file exists: `.env.example` (env table), `docker-compose.yml` (Docker step), SQL setup file (Database step).
+3. Optional sections, such as Scripts, Deployment, Security, Logging, Integration, Routes. Pick the ones the repo has real content for, and tell the user which you added. Always include these when the file exists: `.env.example` (env table), `docker-compose.yml` (Docker step), SQL setup file (Database step).
 4. Draft from the template, then verify:
    - Requirements list real dependencies only
    - Commands match the project's scripts

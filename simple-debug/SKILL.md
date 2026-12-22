@@ -3,13 +3,13 @@ name: simple-debug
 description: Find serious bugs before ship, or trace a reported bug to its root cause. Use when the user asks to debug, hunt bugs, or find why something breaks. Reports only, does not fix unless asked.
 metadata:
   author: denniemok
-  version: "1.2.0"
+  version: "1.3.0"
 license: MIT
 ---
 
 # Simple Debug
 
-Scan for high impact issues only. Scope is the whole codebase unless the user names files, a feature, or a symptom. If a symptom is given, trace it to the root cause first.
+Scan for high impact issues only. Scope is what the user names: files, a feature, or a symptom. If they name nothing, use the current diff or the files changed in this session, or the whole codebase if there are none. If a symptom is given, trace it to the root cause first.
 
 ## Look for problems that
 

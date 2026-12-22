@@ -3,7 +3,7 @@ name: simple-design
 description: Set up, follow, or refresh a project's visual design system (a DESIGN.md plus code tokens) and apply UI craft rules when building or restyling screens. Use when the user asks for a design direction, a DESIGN.md, a new screen's look, a restyle, a theme, or "make it look better".
 metadata:
   author: denniemok
-  version: "1.2.0"
+  version: "1.3.0"
 license: MIT
 ---
 
@@ -36,7 +36,7 @@ Write a short brief, and ask only about gaps that would change the result:
 
 ## 3. References
 
-Study 3 to 5 real products that solve the same problem before designing: their own sites, galleries such as Refero (refero.design, styles.refero.design for ready DESIGN.md examples) or Mobbin, or a design MCP if one is connected. Then:
+Only when setting or changing the design direction. A new screen in an existing system follows that system instead. Study 3 to 5 real products that solve the same problem before designing: their own sites, galleries such as Refero (refero.design, styles.refero.design for ready DESIGN.md examples) or Mobbin, or a design MCP if one is connected. If you cannot open them, work from the brief and the craft rules, and never cite a product you did not look at. Then:
 
 - Pick one primary direction for mood, density and structure, and borrow at most one or two details from the others. Don't copy one product, and don't average several into a bland middle.
 - Write a two-line "reference lock": the direction, and what is borrowed from where. Every big decision should trace back to the brief, a reference or a craft rule below.
@@ -72,7 +72,7 @@ Defaults to start from; the project's own rules win.
 - **Components:** define every state, not just the resting one: hover, focus, active, selected, disabled (with a reason), loading, error and empty. One primary button per area, then secondary, then quiet. One chip system: neutral facts as outline or plain text, states as meaning-colour tints, a small fixed size. Choices: a short flat list is a plain select; grouped options show group headings in the list and "Group · Value" once picked; a long or multi-group list is a searchable picker with a group switch. Pick one control per kind of value and reuse it.
 - **Behaviour:** one job per screen. Show the next decision and put the rest one click away, so daily actions are visible and rare ones sit in a menu. Lists show about 6 columns by default, with the rest in a column chooser. Screens that are alike offer the same actions, filters, words and order. One word means one thing everywhere, and internal names (ids, code names, "draft") never reach the screen. An icon keeps its word unless the row truly has no room. Cheap actions happen at once, with Undo where it helps. Confirm only what cannot be undone.
 - **Motion:** 120 to 250 ms ease-out, only to show cause and effect. With reduced motion on, tone down large movement but keep spinners and progress moving.
-- **Not generic, not bare:** no decorative gradients, glassmorphism, sparkle icons, cards in cards or filler copy. But no wall of same-size text either: give every screen a focal point, a visible hierarchy and at least one deliberate, memorable detail that fits the brand.
+- **Not generic, not bare:** no decorative gradients, glassmorphism, sparkle icons, cards in cards or filler copy. Unless the brand calls for them, also skip the usual defaults: cream backgrounds, italic accent words in headlines, numbered "01 / 02 / 03" section labels, monospace labels. But no wall of same-size text either: give every screen a focal point, a visible hierarchy and at least one deliberate, memorable detail that fits the brand.
 
 ## 7. Build and check
 
