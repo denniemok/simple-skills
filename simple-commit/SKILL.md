@@ -3,7 +3,7 @@ name: simple-commit
 description: Create git commits with a conventional prefix, summary line, and bullet body, splitting a large pile of changes into atomic commits by intent and domain when needed. Use when the user asks to commit or wants a commit message in this format. Never commits unless asked.
 metadata:
   author: denniemok
-  version: "1.3.0"
+  version: "1.3.1"
 license: MIT
 ---
 
@@ -77,7 +77,7 @@ Order commits so each one stands on its own: build and dependencies, then refact
 
 ## Workflow
 
-1. Inspect: `git status`, `git diff`, `git diff --staged`, `git log -5 --oneline` (match the repo's tone). If a merge, rebase, or cherry-pick is in progress, stop and ask.
+1. Inspect: `git status` and `git log -5 --oneline` (match the repo's tone). Run the secret search from step 4 on the changed and untracked files first, then read `git diff` and `git diff --staged`. For a file with a hit, view that line with the value masked, and leave the file out if the secret is real. If a merge, rebase, or cherry-pick is in progress, stop and ask.
 2. If something is already staged, show it and ask whether to commit just that as one commit. Another session or tool sharing the checkout may have staged it.
 3. Group the changes using the rules above.
    - One commit: go ahead.

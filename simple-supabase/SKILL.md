@@ -3,7 +3,7 @@ name: simple-supabase
 description: Guide the user through a secure Supabase setup, including project, schema, row level security, keys, auth, and environment variables. Use when the user asks to set up, audit, or secure Supabase, or asks about RLS or key exposure. Not for ordinary queries in app code.
 metadata:
   author: denniemok
-  version: "1.6.0"
+  version: "1.6.1"
 license: MIT
 ---
 
@@ -45,6 +45,7 @@ Read the repo first (README, `.env.example`, existing SQL, client and server cod
 - Name variables by where they run, for example `SUPABASE_SECRET_KEY` on the server and `VITE_SUPABASE_PUBLISHABLE_KEY` in the frontend.
 - Keep `.env.example` in sync with placeholder values, and keep real `.env` files out of git.
 - The legacy `anon` and `service_role` JWT keys do the same jobs but are being retired, and they can no longer be rotated. Use the new keys, and once nothing uses the legacy ones, disable them. Creating new keys does not disable them.
+- The new secret key is not a JWT. Calls from `pg_net` or Database Webhooks must send it in the `apikey` header, not `Authorization: Bearer`. An Edge Function called with it needs `verify_jwt = false` and must check the key in its own code.
 - Use a separate secret key per backend, so a leak means replacing one. If one leaks, create a new key, update every deployment that used it, then delete the old one.
 
 Which key does the work depends on the architecture:
@@ -66,7 +67,7 @@ Which key does the work depends on the architecture:
 
 - Enable RLS on every table in the `public` schema, even with Automatic RLS on: `alter table public.<table> enable row level security;` It is harmless to repeat, and it keeps the schema file safe when run on another project.
 - With RLS on and no policy, the publishable key and user tokens can read and write nothing. That is the safe default for tables only the secret key touches, since it bypasses RLS.
-- Add a policy only when requests with a user's token must reach a table (from the browser, or from a backend that forwards the token), and scope it to the user, for example `using ((select auth.uid()) = user_id)`.
+- Add a policy only when requests with the publishable key or a user's token must reach a table (from the browser, or from a backend that forwards the token), and scope it to the user, for example `using ((select auth.uid()) = user_id)`.
 - Never write `using (true)` on a table with private data.
 
 Grants decide which roles can touch a table at all, and RLS decides which rows. With automatic exposure off, grant only the role that actually reaches each table, in the schema file next to the table. Pick by who talks to the table:
@@ -81,7 +82,7 @@ revoke all on public.<table> from anon, authenticated;
 grant select, insert, update, delete on public.<table> to service_role;
 ```
 
-- Grant `anon` only for data that is meant to be public, and only `select`.
+- Grant `anon` only for data that is meant to be public, and only `select`. The table also needs a `select` policy for `anon`, or RLS returns no rows.
 - Grant `service_role` only on tables that server code reaches with the secret key. It bypasses RLS, so an unused grant only widens the damage if the key leaks. The dashboard Table Editor and SQL editor run as `postgres`, so they work without it.
 - Grant only the actions the app uses, for example skip `delete` if rows are never deleted.
 - With automatic exposure on, `anon` and `authenticated` get every table, and RLS with no policy is the only thing stopping them. That works, but one table with RLS off is then fully readable with the public key. Explicit grants add a second layer.
@@ -119,7 +120,7 @@ A schema is exposed when it is listed under Exposed schemas in the Data API sett
   | `security definer` functions | `private`, with `search_path = ''` |
   | Internal tables (audit logs, job queues) | `private` |
 
-- A `security_invoker` view in `public` over a table in `private` runs as the caller, so grant `usage` on the schema and `select` on the table to `authenticated`. The table is still not reachable through the API, since its schema is not exposed.
+- A `security_invoker` view in `public` over a table in `private` runs as the caller, so grant `select` on the table to `authenticated`. The view itself does not need `usage` on the schema. The table is still not reachable through the API, since its schema is not exposed.
 - The secret key bypasses RLS, not exposure. Through the Data API it cannot reach an unexposed schema. A server that needs a private schema either connects to Postgres directly, or keeps those tables in a separate schema, such as `internal`, that is exposed and granted to `service_role` only:
 
   ```sql
@@ -160,7 +161,7 @@ For roles (admin, editor, and so on), keep them in a roles table keyed by `user_
 ## 8. App behavior
 
 - If Supabase is optional, detect a missing config and fall back gracefully instead of crashing.
-- Create one shared client per runtime and reuse it.
+- Reuse one client in the browser. On a server that handles user sessions, create a new client inside each request, or one user's session can leak into another's.
 - Handle errors from every query, and do not log secrets.
 - Select only the columns the screen needs, for example `.select('id, title, status')` instead of `.select('*')`. Skip large `jsonb` or text columns in list views and fetch them when a single row opens, so payloads stay small.
 
@@ -168,7 +169,7 @@ For roles (admin, editor, and so on), keep them in a roles table keyed by `user_
 
 - Turn on MFA for every account that can open the dashboard, and keep the org members few.
 - Under Database settings, enforce SSL, and use Network Restrictions to allow database connections, direct and pooled, only from your servers' and office IPs. They do not cover the HTTPS APIs. This needs hosts with fixed outbound IPs, so serverless hosts may have to skip it.
-- Backups: the Free plan has no automatic backups, so export with `supabase db dump`. Paid plans keep daily backups for a limited number of days, and they cover the database only, not Storage files. Point-in-time recovery is a paid add-on. Keep your own copy outside Supabase, and test one restore into a scratch project with the same region and Postgres major version before the data matters.
+- Backups: the Free plan has no automatic backups, so export your own. `supabase db dump` alone saves only the schema, so also run it with `--data-only` for the rows and `--role-only` for custom roles. Paid plans keep daily backups for a limited number of days, and they cover the database only, not Storage files. Point-in-time recovery is a paid add-on. Keep your own copy outside Supabase, and test one restore into a scratch project with the same region and Postgres major version before the data matters, and check that the rows are there.
 - Connections: the pooler has a client limit per compute size. Add up what the server, workers, and scripts hold, and leave room for a deploy, when old and new processes overlap.
 - Small computes have a disk IO budget that bursts and then drains. Run heavy jobs (imports, backfills, backups) off-hours, and watch Observability. Find slow queries in Query Performance before adding indexes.
 
@@ -181,17 +182,22 @@ For roles (admin, editor, and so on), keep them in a roles table keyed by `user_
 - Check grants and RLS in the SQL editor. Expect only the roles and actions from section 5, and `rowsecurity` true on every table:
 
   ```sql
-  select grantee, table_name, privilege_type
-  from information_schema.role_table_grants
-  where table_schema = 'public'
-  order by table_name, grantee;
+  -- What each role can really do, including through grants to PUBLIC
+  select c.relname, r.role, p.privilege
+  from pg_class c
+  cross join unnest(array['anon', 'authenticated', 'service_role']) as r(role)
+  cross join unnest(array['select', 'insert', 'update', 'delete']) as p(privilege)
+  where c.relnamespace = 'public'::regnamespace
+    and c.relkind in ('r', 'p', 'v', 'm', 'f')
+    and has_table_privilege(r.role, c.oid, p.privilege)
+  order by 1, 2, 3;
 
   select tablename, rowsecurity
   from pg_tables
   where schemaname = 'public';
   ```
 
-  The owner role (`postgres`) has every privilege, which is normal. Look for unexpected `anon` or `service_role` rows.
+  Look for rows that section 5 does not call for, above all for `anon`.
 - List the functions `anon` can call. Expect none, or only ones meant to be public:
 
   ```sql
@@ -212,7 +218,7 @@ For roles (admin, editor, and so on), keep them in a roles table keyed by `user_
 - On the server (Next.js), verify the user with `getClaims()`, which checks the token's signature. Never trust `getSession()` there, since it reads the cookie without verifying it. Use `getUser()` when you need the current user record.
 - Anyone can sign up with the publishable key even if the UI hides the form. Turn off sign-ups and anonymous sign-ins if they are not wanted.
 - The built-in email sender is for testing and heavily rate limited. Set up custom SMTP before launch.
-- The REST API returns at most 1000 rows by default, with no error. Paginate with `.range(from, to)` until a page comes back short, or data will silently go missing. The limit is Max rows in the Data API settings. Raising it only delays the problem.
+- The REST API returns at most 1000 rows by default, with no error. The limit is Max rows in the Data API settings. Paginate with `.range(from, to)` on a stable, unique order, with pages no larger than that limit, until a page comes back short, or data will silently go missing. Raising the limit only delays the problem.
 - Serverless hosts (Vercel, Next.js) that connect to Postgres directly should use the pooled connection string, or connections run out.
 - To store a profile per user, use a trigger on `auth.users` that inserts into a `public` table. This is a fair use of `security definer`, with a fixed `search_path`.
 - Realtime and Storage have their own access rules. Add policies, and use private channels and buckets for private data.

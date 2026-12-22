@@ -3,7 +3,7 @@ name: simple-cloudflare
 description: Guide the user through a Cloudflare setup for a domain, including DNS, SSL, HSTS, caching, security headers, and email anti-spoofing (SPF, DKIM, DMARC). Use when the user asks to set up, audit, or troubleshoot Cloudflare settings. Not for general coding questions that only mention Cloudflare.
 metadata:
   author: denniemok
-  version: "1.2.0"
+  version: "1.2.1"
 license: MIT
 ---
 
@@ -19,7 +19,7 @@ Read the repo first (README, deploy config, `.env.example`, headers files), then
 - Where each host is served: Cloudflare Pages or Workers, or an origin like Vercel, Render, or DigitalOcean
 - Whether it uses WebSockets, embeds, third-party scripts, or forms that need bot protection
 - Whether the domain sends email, receives email, or neither, and which provider
-- Any request that runs long or uploads a lot. Proxied requests fail with a 524 after about 2 minutes (only Enterprise can raise it), and bodies are capped at 100 MB on Free and Pro. Move long work to a background job the app polls, or serve that host DNS only
+- Any request that runs long or uploads a lot. Proxied requests fail with a 524 when the origin takes over 125 seconds to respond (only Enterprise can raise it), and bodies are capped at 100 MB on Free and Pro. Move long work to a background job the app polls, or serve that host DNS only
 
 Then walk through the sections below in order. Skip what does not apply.
 
@@ -55,7 +55,7 @@ HSTS:
 
 - Security, Settings, Bot fight mode: On, unless the domain serves an API to mobile apps, webhooks, or other servers. It can challenge them, and WAF skip rules cannot exempt them. If real users report problems, check Security, Events before loosening app limits.
 - Read the client IP from `CF-Connecting-IP` on the origin, and do not parse `X-Forwarded-For` by hand. After a deploy, log the first few callers and check they are real user IPs, not Cloudflare's. A rate limit or lockout keyed on an edge IP would block everyone at once.
-- Optional: use Turnstile on public forms. Create a widget with the real hostnames. The site key goes in the frontend build, the secret key goes only on the server (a secret binding if that is a Worker), never in client code or the repo.
+- Optional: use Turnstile on public forms. Create a widget with the real hostnames. The site key goes in the frontend build, the secret key goes only on the server (a secret binding if that is a Worker), never in client code or the repo. The server must verify each token with Siteverify before it accepts the form.
 
 ## 5. Cache Rules
 
@@ -94,7 +94,7 @@ default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-s
 
 ## 7. Origin verification (optional)
 
-Stops people from hitting the origin directly. Rules, Transform Rules, Modify Request Header: Set static `X-Origin-Verify` to a random secret, and store the same value on the origin server. The origin only trusts `CF-Connecting-IP` when the header matches. It is a request header only. Never set it as a response header, that leaks the secret.
+Stops people from hitting the origin directly. Rules, Transform Rules, Modify Request Header: Set static `X-Origin-Verify` to a random secret, and store the same value on the origin server. The origin rejects requests where the header is missing or wrong, except the host's own health checks, and trusts `CF-Connecting-IP` only when it matches. It is a request header only. Never set it as a response header, that leaks the secret.
 
 ## 8. Email anti-spoofing
 
@@ -118,7 +118,7 @@ DMARC, TXT at `_dmarc`:
 v=DMARC1; p=none; rua=mailto:<report-address>
 ```
 
-Roll out in stages. Start with `p=none` and read the reports, move to `p=quarantine`, then `p=reject` once every legitimate sender passes. To rehearse a stage, add `t=y`, which asks receivers to apply the next softer policy. Do not use `pct=`, RFC 9989 removed it and receivers may ignore it. A free report reader such as Cloudflare DMARC Management or dmarcian makes the reports readable.
+Roll out in stages. Start with `p=none` and read the reports, move to `p=quarantine`, then `p=reject` once every legitimate sender passes. To rehearse a stage, add `t=y`, which asks receivers to apply the next softer policy. Older receivers ignore it and apply the full policy, so move up only when the reports are already clean. Do not use `pct=`, RFC 9989 removed it and receivers may ignore it. A free report reader such as Cloudflare DMARC Management or dmarcian makes the reports readable.
 
 If the domain sends no email, lock it down now:
 
@@ -129,18 +129,18 @@ If the domain sends no email, lock it down now:
 | TXT | `*._domainkey` | `v=DKIM1; p=` |
 | MX | `@` | `0 .` (null MX, priority 0) |
 
-For a domain that only receives through Email Routing, keep its MX and SPF, and set DMARC to `p=reject` since it sends nothing.
+Add the null MX only if the domain receives no email either. A domain that only receives keeps its MX records, and with Email Routing its SPF record too. Still set DMARC to `p=reject`, since it sends nothing.
 
 ## 9. Verify
 
 Run these and read the output with the user. On Windows PowerShell use `curl.exe` and `Select-String` in place of `curl` and `grep`.
 
 ```bash
-curl -sI https://example.com | grep -iE "strict-transport|content-security|referrer|permissions|x-content|cf-cache"
+curl -sI https://example.com | grep -iE "strict-transport|content-security|referrer|permissions|x-content|cf-cache|x-origin-verify"
 # static file: run twice, the first may be MISS
 curl -sI https://example.com/assets/app.js | grep -iE "cf-cache-status|^age|cache-control"
 curl -sI https://example.com/assets/app.js | grep -iE "cf-cache-status|^age|cache-control"
-curl -sI https://api.example.com/health | grep -i cf-cache-status
+curl -sI https://api.example.com/health | grep -iE "cf-cache-status|x-origin-verify"
 nslookup -type=TXT example.com
 nslookup -type=TXT _dmarc.example.com
 ```
