@@ -3,7 +3,7 @@ name: simple-check
 description: Pre-ship review of the change just made, ending with a ship verdict. Use after finishing a feature or fix, or when the user asks to check, verify, or sanity-check changes.
 metadata:
   author: denniemok
-  version: "1.4.0"
+  version: "1.5.0"
 license: MIT
 ---
 
@@ -19,8 +19,10 @@ Evaluate the change that was just made, not the whole codebase. Scope is the cur
 4. Docs match the change: README, CLAUDE.md or AGENTS.md, docs folders, and other info files. Check features, setup steps, commands, env vars, config, and file trees that the change affects
 5. Naming, structure, and patterns follow the repo's conventions. Existing helpers and components are reused, not copied with small differences
 6. No new failure is hidden: errors are not swallowed into an empty list, a blank screen, or a success message
-7. Nothing extra was added for a case nobody has met, such as a guard, fallback, setting, or confirm step
-8. Nothing is left behind, such as debug logs, commented-out code, TODOs, or secrets
+7. New or changed endpoints, queries, and inputs are safe: permission is checked on the server, users reach only the data they are allowed to, and their input never goes unchecked into SQL, a shell, HTML, a file path, or a URL
+8. Nothing gets slow as data grows: no query inside a loop, and no loading a whole list that keeps growing
+9. Nothing extra was added for a case nobody has met, such as a guard, fallback, setting, or confirm step
+10. Nothing is left behind, such as debug logs, commented-out code, TODOs, or secrets
 
 ## Rules
 
