@@ -4,7 +4,7 @@ description: Cut a release with a semantic version bump, a changelog from commit
 disable-model-invocation: true
 metadata:
   author: denniemok
-  version: "1.1.1"
+  version: "1.1.2"
 license: MIT
 ---
 

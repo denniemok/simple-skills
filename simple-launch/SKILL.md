@@ -4,7 +4,7 @@ description: Pre-launch checklist for a website or web app, covering metadata, S
 disable-model-invocation: true
 metadata:
   author: denniemok
-  version: "1.1.3"
+  version: "1.1.4"
 license: MIT
 ---
 

@@ -4,7 +4,7 @@ description: Review code for security, accessibility, code quality, and performa
 disable-model-invocation: true
 metadata:
   author: denniemok
-  version: "1.2.0"
+  version: "1.2.1"
 license: MIT
 ---
 

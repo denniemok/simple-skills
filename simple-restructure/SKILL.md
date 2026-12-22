@@ -4,7 +4,7 @@ description: Reorganize the repo file tree by grouping files into domain folders
 disable-model-invocation: true
 metadata:
   author: denniemok
-  version: "1.0.0"
+  version: "1.0.1"
 license: MIT
 ---
 
