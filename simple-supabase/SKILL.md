@@ -3,13 +3,13 @@ name: simple-supabase
 description: Guide the user through a secure Supabase setup, including project, schema, row level security, keys, auth, and environment variables. Use when the user asks to set up, audit, or secure Supabase, or asks about RLS or key exposure. Not for ordinary queries in app code.
 metadata:
   author: denniemok
-  version: "1.5.0"
+  version: "1.6.0"
 license: MIT
 ---
 
 # Simple Supabase
 
-Guide the user through setting up or auditing Supabase for an app. You cannot change the dashboard, so the user makes each change. Give one step at a time with the exact path and value, wait for them to confirm, and verify when you can. Never ask for keys, passwords, or tokens, and never print them.
+Guide the user through setting up or auditing Supabase for an app. The user makes the dashboard changes. Give them one section at a time with the exact paths and values, wait for them to confirm, and verify when you can. If the dashboard or a command differs from this file, follow the official docs and say so. Never ask for keys, passwords, or tokens, and never print them.
 
 ## 1. Gather facts
 
@@ -24,7 +24,7 @@ Read the repo first (README, `.env.example`, existing SQL, client and server cod
 
 1. Create the project in the dashboard and choose the region closest to the users or the server.
 2. In the creation options:
-   - Turn on Automatic RLS, so new tables get row level security enabled by default. It only applies to tables created afterwards, so still enable RLS on any existing table (section 5). It adds `public.rls_auto_enable()`, a `security definer` function that `anon` and `authenticated` can call through the API, so revoke its execute. Leave the function itself alone, since Supabase manages it and the event trigger does not need the grant:
+   - Turn on Automatic RLS, so new tables get row level security enabled by default. It only applies to tables created afterwards, so still enable RLS on any existing table (section 5). It adds `public.rls_auto_enable()`, a `security definer` function that `anon` and `authenticated` hold execute on, which the Security Advisor flags, so revoke it. Leave the function itself alone, since Supabase manages it and the event trigger does not need the grant:
 
      ```sql
      revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
@@ -32,19 +32,20 @@ Read the repo first (README, `.env.example`, existing SQL, client and server cod
    - Turn on the Data API, which `supabase-js` and the REST API need. Only leave it off if the app talks to Postgres directly through a connection string and never uses `supabase-js`.
    - Leave automatic exposure of new tables off (the Data API option that grants new tables to the API roles). Each table then needs explicit grants (section 5), so nothing is reachable by accident.
 3. Free projects pause after about a week of inactivity, so note that for low-traffic apps.
-4. Find the URL and keys under Project Settings, API.
+4. Find the URL under Integrations, Data API, and the keys under Settings, API Keys.
 
 ## 3. Keys
 
 | Key | Use | Exposure |
 |-----|-----|----------|
-| Publishable (anon) key | Browser client, limited by RLS | Public, safe in the client bundle |
-| Secret (service role) key | Trusted server only, bypasses RLS | Never in the client, never in the repo |
+| Publishable (`sb_publishable_...`) | Browser client, limited by RLS | Public, safe in the client bundle |
+| Secret (`sb_secret_...`) | Trusted server only, bypasses RLS | Never in the client, never in the repo |
 
 - Any variable with a client prefix (`VITE_`, `NEXT_PUBLIC_`, `PUBLIC_`) ends up in the browser. The secret key must never have one.
 - Name variables by where they run, for example `SUPABASE_SECRET_KEY` on the server and `VITE_SUPABASE_PUBLISHABLE_KEY` in the frontend.
 - Keep `.env.example` in sync with placeholder values, and keep real `.env` files out of git.
-- If a secret key leaks, rotate it in the dashboard, then update every deployment.
+- The legacy `anon` and `service_role` JWT keys do the same jobs but are being retired, and they can no longer be rotated. Use the new keys, and once nothing uses the legacy ones, disable them. Creating new keys does not disable them.
+- Use a separate secret key per backend, so a leak means replacing one. If one leaks, create a new key, update every deployment that used it, then delete the old one.
 
 Which key does the work depends on the architecture:
 
@@ -96,15 +97,19 @@ RLS only protects tables. The publishable key is public (it sits in the bundle w
   revoke execute on function public.<fn>() from public, anon, authenticated;
   grant execute on function public.<fn>() to authenticated;  -- only if the browser calls it
 
-  -- Stop new functions in public from being callable by everyone:
-  alter default privileges in schema public revoke execute on functions from public;
+  -- Stop functions created later from being callable by everyone.
+  -- The first line must not say "in schema", or it has no effect:
+  alter default privileges revoke execute on functions from public;
+  alter default privileges in schema public revoke execute on functions from anon, authenticated;
   ```
+
+  The first line covers functions in every schema, so grant execute on each RLS helper to the roles whose queries use it.
 
 ### Exposed and private schemas
 
-A schema is exposed when it is listed under Project Settings, API, Exposed schemas. Only exposed schemas are reachable through the Data API. `private` is just a convention, any unexposed schema works the same way.
+A schema is exposed when it is listed under Exposed schemas in the Data API settings. Only exposed schemas are reachable through the Data API. `private` is just a convention, any unexposed schema works the same way.
 
-- Policies, triggers, and other SQL can still use objects in a private schema, for example `using ((select private.is_admin()))`.
+- Policies, triggers, and other SQL can still use objects in a private schema, for example `using ((select private.is_admin()))`. The policy runs as the caller, so grant `authenticated` usage on the schema and execute on that helper.
 - Place objects by who calls them:
 
   | Object | Schema |
@@ -115,16 +120,16 @@ A schema is exposed when it is listed under Project Settings, API, Exposed schem
   | Internal tables (audit logs, job queues) | `private` |
 
 - A `security_invoker` view in `public` over a table in `private` runs as the caller, so grant `usage` on the schema and `select` on the table to `authenticated`. The table is still not reachable through the API, since its schema is not exposed.
-- The secret key bypasses RLS, not exposure. Through the Data API it cannot reach an unexposed schema. A server that needs a private schema either connects to Postgres directly, or exposes the schema and grants it to `service_role` only:
+- The secret key bypasses RLS, not exposure. Through the Data API it cannot reach an unexposed schema. A server that needs a private schema either connects to Postgres directly, or keeps those tables in a separate schema, such as `internal`, that is exposed and granted to `service_role` only:
 
   ```sql
-  grant usage on schema private to service_role;
-  grant all on all tables in schema private to service_role;
-  alter default privileges in schema private grant all on tables to service_role;
-  revoke all on schema private from anon, authenticated;
+  grant usage on schema internal to service_role;
+  grant all on all tables in schema internal to service_role;
+  alter default privileges in schema internal grant all on tables to service_role;
+  revoke all on schema internal from anon, authenticated;
   ```
 
-  Then call it with `supabase.schema('private').from('<table>')`. Once exposed, only the grants protect it, so do not skip the revoke.
+  Then call it with `supabase.schema('internal').from('<table>')`. Once exposed, only the grants protect it, so do not skip the revoke. Leave `private` unexposed, since RLS helpers there need grants to `authenticated`.
 
 ## 6. Auth
 
@@ -136,7 +141,7 @@ A schema is exposed when it is listed under Project Settings, API, Exposed schem
 For roles (admin, editor, and so on), keep them in a roles table keyed by `user_id`, or in `app_metadata` set by the server. Use both layers:
 
 - Server: decide which actions a user may take, and enforce business rules (plan limits, who can invite).
-- RLS: decide which rows a user may touch, as the last line of defense. A policy can read the roles table:
+- RLS: decide which rows a user may touch, as the last line of defense. A policy can read the roles table, as long as users have a select grant and a policy to read their own row in it:
 
   ```sql
   using (exists (
@@ -162,8 +167,8 @@ For roles (admin, editor, and so on), keep them in a roles table keyed by `user_
 ## 9. Before real data
 
 - Turn on MFA for every account that can open the dashboard, and keep the org members few.
-- Under Database settings, enforce SSL, and use Network Restrictions to allow direct database connections only from your servers' and office IPs. This needs hosts with fixed outbound IPs, so serverless hosts may have to skip it.
-- Backups: the daily backups cover the database only, not Storage files, and keep only a few days, depending on the plan. Point-in-time recovery is a paid add-on. Keep your own copy outside Supabase, and test one restore into a scratch project with the same region and Postgres major version before the data matters.
+- Under Database settings, enforce SSL, and use Network Restrictions to allow database connections, direct and pooled, only from your servers' and office IPs. They do not cover the HTTPS APIs. This needs hosts with fixed outbound IPs, so serverless hosts may have to skip it.
+- Backups: the Free plan has no automatic backups, so export with `supabase db dump`. Paid plans keep daily backups for a limited number of days, and they cover the database only, not Storage files. Point-in-time recovery is a paid add-on. Keep your own copy outside Supabase, and test one restore into a scratch project with the same region and Postgres major version before the data matters.
 - Connections: the pooler has a client limit per compute size. Add up what the server, workers, and scripts hold, and leave room for a deploy, when old and new processes overlap.
 - Small computes have a disk IO budget that bursts and then drains. Run heavy jobs (imports, backfills, backups) off-hours, and watch Observability. Find slow queries in Query Performance before adding indexes.
 
@@ -204,10 +209,10 @@ For roles (admin, editor, and so on), keep them in a roles table keyed by `user_
 
 - Policies: `using` filters the rows a user can read or change, `with check` validates rows they write. An update needs a select policy too. Write `(select auth.uid())` instead of `auth.uid()` for speed, and index the columns that policies use.
 - Never authorize from `user_metadata`, users can edit it. Use `app_metadata` set on the server, or a roles table.
-- On the server (Next.js), trust `getUser()`, not `getSession()`, which reads the cookie without verifying it.
+- On the server (Next.js), verify the user with `getClaims()`, which checks the token's signature. Never trust `getSession()` there, since it reads the cookie without verifying it. Use `getUser()` when you need the current user record.
 - Anyone can sign up with the publishable key even if the UI hides the form. Turn off sign-ups and anonymous sign-ins if they are not wanted.
 - The built-in email sender is for testing and heavily rate limited. Set up custom SMTP before launch.
-- The REST API returns at most 1000 rows by default, with no error. Paginate with `.range(from, to)` until a page comes back short, or data will silently go missing. The limit is Max rows under Project Settings, API (Data API settings). Raising it only delays the problem.
+- The REST API returns at most 1000 rows by default, with no error. Paginate with `.range(from, to)` until a page comes back short, or data will silently go missing. The limit is Max rows in the Data API settings. Raising it only delays the problem.
 - Serverless hosts (Vercel, Next.js) that connect to Postgres directly should use the pooled connection string, or connections run out.
 - To store a profile per user, use a trigger on `auth.users` that inserts into a `public` table. This is a fair use of `security definer`, with a fixed `search_path`.
 - Realtime and Storage have their own access rules. Add policies, and use private channels and buckets for private data.
