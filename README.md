@@ -94,7 +94,7 @@ Each skill is a folder containing a `SKILL.md`, so copy the whole folder.
 
 ### 3. Use
 
-- Manual skills: type the skill name as a command, such as `/simple-check`
+- Manual skills: type the skill name as a command, such as `/simple-release`
 - Auto skills: the agent picks them up when the task matches
 
 ## Structure

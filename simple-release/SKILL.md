@@ -4,7 +4,7 @@ description: Cut a release with a semantic version bump, a changelog from commit
 disable-model-invocation: true
 metadata:
   author: denniemok
-  version: "1.1.0"
+  version: "1.1.1"
 license: MIT
 ---
 
@@ -15,7 +15,7 @@ Prepare a release from the commit history. Propose first, then apply only after 
 ## Workflow
 
 1. Check state: clean working tree, on the release branch, up to date. Stop and say so if not.
-2. Find the last tag (`git describe --tags --abbrev=0`) and read the commits since it (`git log <tag>..HEAD --oneline`). With no tag, use the full history. If there are no commits since the tag, stop and say so.
+2. Find the last tag (`git describe --tags --abbrev=0`) and read the commits since it (`git log <tag>..HEAD --format="%h %s%n%b"`, since a breaking change may be noted only in the body). With no tag, use the full history. If there are no commits since the tag, stop and say so.
 3. Pick the bump from the commits:
    - Breaking change (`!` after the prefix, or `BREAKING CHANGE`): major
    - Any `feat`: minor

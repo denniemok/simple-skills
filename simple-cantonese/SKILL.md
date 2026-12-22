@@ -4,11 +4,11 @@ description: >-
   Write or polish Traditional Chinese copy in natural Hong Kong spoken Cantonese,
   verbal, warm, and local. Use when the user asks for colloquial, 口語, 廣東話,
   地道, natural, or conversational tone, or when editing tutorials, onboarding,
-  tips, about copy, or first-run help. Also use to de-AI copy without making
+  tips, about copy, or first-run help in a spoken tone. Also use to de-AI copy without making
   it stiff or over-concise.
 metadata:
   author: denniemok
-  version: "1.1.1"
+  version: "1.1.2"
 license: MIT
 ---
 

@@ -9,7 +9,7 @@ description: >-
   spoken Cantonese.
 metadata:
   author: denniemok
-  version: "1.2.1"
+  version: "1.2.2"
 license: MIT
 ---
 
@@ -39,7 +39,7 @@ The test: read it in your head as a Hong Konger. If any word makes you pause, so
 Both stay in written Chinese. UI copy is warmer, not more colloquial.
 
 Not for this skill:
-- Tutorials, tips, onboarding, 口語 tone: `simple-cantonese`
+- 口語 tone, including tutorials, tips, and onboarding written that way: `simple-cantonese`
 - Short buttons and labels (`確定`、`取消`): keep minimal
 - Legal, privacy, and technical disclaimers: keep precise, do not polish
 
