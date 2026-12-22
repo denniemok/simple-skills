@@ -18,7 +18,6 @@ Each skill is short, concise, and does one job. No long checklists, no over-engi
 |-------|---------|:-----------:|
 | `simple-check` | Pre-ship evaluation of code changes | No |
 | `simple-debug` | Find serious bugs before ship | No |
-| `simple-code-review` | Review quality, security, and maintainability | Yes |
 | `simple-design` | Set up or follow a DESIGN.md and code tokens, with UI craft rules for building screens | No |
 | `simple-refactor` | Minimal refactor, remove redundancy (DRY). Changed files by default, the whole repo with unused file cleanup when asked | No |
 | `simple-restructure` | Group files into domain folders, no logic changes | Yes |
