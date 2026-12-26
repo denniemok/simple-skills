@@ -3,7 +3,7 @@ name: simple-refactor
 description: Refactor code with minimal changes to remove redundancy (DRY) and improve readability, without changing behavior. Covers the files just changed by default, or the whole repo with leftover and unused file cleanup when the user asks. Use after finishing a series of modules or a phase, or when the user asks to refactor, clean up, or reduce duplication.
 metadata:
   author: denniemok
-  version: "2.1.0"
+  version: "2.2.0"
 license: MIT
 ---
 
@@ -27,6 +27,8 @@ Clean up code without breaking it. Make it easier to read and maintain, so other
    - Long functions or files doing more than one job
    - Deep nesting that early returns would flatten
    - Magic numbers and strings that need a named constant
+   - Repeated reads or computations in the same flow whose result can safely be reused
+   - A special case that a small change to the shared code would remove, without changing behavior for its other callers
    - Unclear names
 2. Read nearby usage and existing tests to confirm current behavior.
 3. Pick the safest fix:
