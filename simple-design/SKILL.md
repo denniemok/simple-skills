@@ -3,7 +3,7 @@ name: simple-design
 description: Set up, follow, or refresh a project's visual design system (a DESIGN.md plus code tokens) and apply UI craft rules when building or restyling screens. Use when the user asks for a design direction, a DESIGN.md, a new screen's look, a restyle, a theme, or "make it look better".
 metadata:
   author: denniemok
-  version: "1.3.0"
+  version: "1.4.0"
 license: MIT
 ---
 
@@ -36,7 +36,7 @@ Write a short brief, and ask only about gaps that would change the result:
 
 ## 3. References
 
-Only when setting or changing the design direction. A new screen in an existing system follows that system instead. Study 3 to 5 real products that solve the same problem before designing: their own sites, galleries such as Refero (refero.design, styles.refero.design for ready DESIGN.md examples) or Mobbin, or a design MCP if one is connected. If you cannot open them, work from the brief and the craft rules, and never cite a product you did not look at. Then:
+Only when setting or changing the design direction. A new screen in an existing system follows that system instead. Study 3 to 5 real products that solve the same problem before designing: their own sites, galleries such as Refero (refero.design, styles.refero.design for ready DESIGN.md examples) or Mobbin, or a design MCP if one is connected. For landing and marketing pages, use live-site galleries such as Godly or Land-book instead. Dribbble shots are often concepts: use them for mood only, and don't count them as products. If you cannot open them, work from the brief and the craft rules, and never cite a product you did not look at. Then:
 
 - Pick one primary direction for mood, density and structure, and borrow at most one or two details from the others. Don't copy one product, and don't average several into a bland middle.
 - Write a two-line "reference lock": the direction, and what is borrowed from where. Every big decision should trace back to the brief, a reference or a craft rule below.
@@ -85,6 +85,7 @@ Defaults to start from; the project's own rules win.
 
 - One source of truth for values; keep the DESIGN.md in step with the code in the same change.
 - Change the system on purpose, not screen by screen: a new rule goes into tokens and the DESIGN.md, then into the screens.
+- Never send real company, client or personal data to an outside design tool or gallery, unless the user has approved that tool for it. Use made-up data instead.
 - Write files in the project's language and conventions.
 
 ## Output
